@@ -9,151 +9,91 @@ SAP_PASSWORD=Lords@2026
 SAP_LANGUAGE=EN
 
 
-Microsoft Windows [Version 10.0.20348.5139]
-(c) Microsoft Corporation. All rights reserved.
+If Not IsObject(application) Then
+   Set SapGuiAuto  = GetObject("SAPGUI")
+   Set application = SapGuiAuto.GetScriptingEngine
+End If
+If Not IsObject(connection) Then
+   Set connection = application.Children(0)
+End If
+If Not IsObject(session) Then
+   Set session    = connection.Children(0)
+End If
+If IsObject(WScript) Then
+   WScript.ConnectObject session,     "on"
+   WScript.ConnectObject application, "on"
+End If
+session.findById("wnd[0]").maximize
+session.findById("wnd[0]/usr/txtRSYST-BNAME").text = "krp28689"
+session.findById("wnd[0]/usr/pwdRSYST-BCODE").text = "********"
+session.findById("wnd[0]/usr/pwdRSYST-BCODE").setFocus
+session.findById("wnd[0]/usr/pwdRSYST-BCODE").caretPosition = 10
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/tbar[0]/okcd").text = "ME5A"
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH").press
+session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,0]").text = "07"
+session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,1]").text = "33"
+session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,2]").text = "19"
+session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,2]").setFocus
+session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,2]").caretPosition = 2
+session.findById("wnd[1]/tbar[0]/btn[8]").press
+session.findById("wnd[0]/usr/ctxtBA_MATNR-LOW").text = "Z*"
+session.findById("wnd[0]/usr/ctxtBA_MATNR-LOW").setFocus
+session.findById("wnd[0]/usr/ctxtBA_MATNR-LOW").caretPosition = 2
+session.findById("wnd[0]/tbar[1]/btn[8]").press
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").setCurrentCell -1,"LIFNR"
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleRow = 18
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").selectColumn "LIFNR"
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleRow = 36
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").setCurrentCell 0,"BANFN"
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleRow = 0
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").clearSelection
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").selectedRows = "0"
+session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").doubleClickCurrentCell
+session.findById("wnd[0]/tbar[0]/btn[418]").press
+session.createSession
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:3327/txtMEREQ_TOPLINE-BANFN_EXT").setFocus
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:3327/txtMEREQ_TOPLINE-BANFN_EXT").caretPosition = 10
 
-C:\Users\ckts00126>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot
+If Not IsObject(application) Then
+   Set SapGuiAuto  = GetObject("SAPGUI")
+   Set application = SapGuiAuto.GetScriptingEngine
+End If
+If Not IsObject(connection) Then
+   Set connection = application.Children(0)
+End If
+If Not IsObject(session) Then
+   Set session    = connection.Children(0)
+End If
+If IsObject(WScript) Then
+   WScript.ConnectObject session,     "on"
+   WScript.ConnectObject application, "on"
+End If
+session.findById("wnd[0]").maximize
+session.findById("wnd[0]/tbar[0]/okcd").text = "ME21N"
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:1105/cmbMEPO_TOPLINE-BSART").setFocus
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:1105/cmbMEPO_TOPLINE-BSART").key = "ZREL"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:1105/ctxtMEPO_TOPLINE-SUPERFIELD").text = "11938"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB1:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1102/tabsHEADER_DETAIL/tabpTABHDT9/ssubTABSTRIPCONTROL2SUB:SAPLMEGUI:1221/ctxtMEPO1222-EKORG").text = "BFLH"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:1105/ctxtMEPO_TOPLINE-SUPERFIELD").setFocus
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:1105/ctxtMEPO_TOPLINE-SUPERFIELD").caretPosition = 5
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211").columns.elementAt(30).selected = true
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211").columns.elementAt(31).selected = true
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/ctxtMEPO1211-BANFN[30,0]").text = "2001239373"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/txtMEPO1211-BNFPO[31,0]").text = "01"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/txtMEPO1211-BNFPO[31,0]").setFocus
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0013/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/txtMEPO1211-BNFPO[31,0]").caretPosition = 2
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB3:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1301/subSUB2:SAPLMEGUI:1303/tabsITEM_DETAIL/tabpTABIDT8/ssubTABSTRIPCONTROL1SUB:SAPLMEGUI:1333/ssubSUB0:SAPLV69A:6201/tblSAPLV69ATCTRL_KONDITIONEN/txtKOMV-KBETR[3,0]").text = "100"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB3:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1301/subSUB2:SAPLMEGUI:1303/tabsITEM_DETAIL/tabpTABIDT8/ssubTABSTRIPCONTROL1SUB:SAPLMEGUI:1333/ssubSUB0:SAPLV69A:6201/tblSAPLV69ATCTRL_KONDITIONEN/txtKOMV-KBETR[3,0]").setFocus
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB3:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1301/subSUB2:SAPLMEGUI:1303/tabsITEM_DETAIL/tabpTABIDT8/ssubTABSTRIPCONTROL1SUB:SAPLMEGUI:1333/ssubSUB0:SAPLV69A:6201/tblSAPLV69ATCTRL_KONDITIONEN/txtKOMV-KBETR[3,0]").caretPosition = 16
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0015/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/ctxtMEPO1211-EEIND[9,0]").text = "05.01.2027"
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0015/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/ctxtMEPO1211-EEIND[9,0]").setFocus
+session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0015/subSUB2:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1211/tblSAPLMEGUITC_1211/ctxtMEPO1211-EEIND[9,0]").caretPosition = 10
+session.findById("wnd[0]").sendVKey 0
+session.findById("wnd[0]/sbar").doubleClick
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
-==============================================================================
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
-==============================================================================
-Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
-SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
-------------------------------------------------------------------------------
-Repeat PO run (CHECK mode): 0 PR line(s)
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\repeat_po_report_20261208_155343.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
-1 task, 0 passed, 1 failed
-==============================================================================
-Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\output.xml
-Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\log.html
-Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\report.html
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
-==============================================================================
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
-==============================================================================
-Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
-SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
-------------------------------------------------------------------------------
-Repeat PO run (CHECK mode): 0 PR line(s)
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\repeat_po_report_20261208_155457.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
-1 task, 0 passed, 1 failed
-==============================================================================
-Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\output.xml
-Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\log.html
-Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot\output\report.html
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
-==============================================================================
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
-==============================================================================
-Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
-.  > Command field: /nME5A
-  > Press Enter
-  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
-  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
-  > Purchasing groups: 07, 33, 19
-  > Double-click grid row 0, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 1, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 2, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 3, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 4, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 5, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 6, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 7, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 9, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 10, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 12, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 14, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 15, column BANFN
-  > Press Back (F3)
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... Second signal will force exit.
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
-Execution terminated by signal
-------------------------------------------------------------------------------
-  > Command field: /n
-Execution forcefully stopped.
-[ ERROR ] Execution stopped by user.
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
-==============================================================================
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
-==============================================================================
-Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
-.  > Command field: /nME5A
-  > Press Enter
-  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
-  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
-  > Purchasing groups: 07, 33, 19
-  > Double-click grid row 0, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 1, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 2, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 3, column BANFN
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... Second signal will force exit.
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
-Execution terminated by signal
-------------------------------------------------------------------------------
-  > Command field: /n
-Execution forcefully stopped.
-[ ERROR ] Execution stopped by user.
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
-==============================================================================
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
-==============================================================================
-Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
-.  > Command field: /nME5A
-  > Press Enter
-  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
-  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
-  > Purchasing groups: 07, 33, 19
-  > Double-click grid row 0, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 1, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 2, column BANFN
-  > Press Back (F3)
-  > Double-click grid row 3, column BANFN
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... Second signal will force exit.
-Execution forcefully stopped.
-  > Press Back (F3)
-Execution forcefully stopped.
-[ ERROR ] Execution stopped by user.
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (5)\repeat_po_robot>
