@@ -350,12 +350,15 @@ class Me5a:
                 names, _ = self._grid_columns(ch)
                 found.append(f"grid {getattr(ch, 'Name', '')}: {names[:12]}")
                 col = lambda suffix: next((c for c in names if c.upper().endswith(suffix)), "")      # noqa: E731
-                bn, mt, mg = col("BNFPO"), col("MATNR"), col("MENGE")
+                bn, mt, mg, lf = col("BNFPO"), col("MATNR"), col("MENGE"), col("LIFNR")
                 if not bn:
                     continue
                 items = []
                 for i in range(s.grid_row_count(ch)):
+                    if not s.grid_cell_value(ch, i, bn).strip():
+                        continue                                       # total / empty lines
                     items.append({"item": s.grid_cell_value(ch, i, bn),
+                                  "vendor": s.grid_cell_value(ch, i, lf) if lf else "",
                                   "matnr": s.grid_cell_value(ch, i, mt) if mt else "",
                                   "menge": parse_sap_number(s.grid_cell_value(ch, i, mg), self.cfg.sap_decimal_sep) if mg else 0.0})
                 try:
@@ -372,7 +375,7 @@ class Me5a:
                         continue
                 found.append(f"table {getattr(ch, 'Name', '')}: {list(cols)[:12]}")
                 find = lambda suffix: next((ci for n, ci in cols.items() if n.endswith(suffix)), None)  # noqa: E731
-                bn, mt, mg = find("BNFPO"), find("MATNR"), find("MENGE")
+                bn, mt, mg, lf = find("BNFPO"), find("MATNR"), find("MENGE"), find("LIFNR")
                 if bn is None:
                     continue
                 items, cur = [], -1
@@ -384,6 +387,7 @@ class Me5a:
                     if not item:
                         continue
                     items.append({"item": item,
+                                  "vendor": str(ch.GetCell(i, lf).Text or "").strip() if lf is not None else "",
                                   "matnr": str(ch.GetCell(i, mt).Text or "") if mt is not None else "",
                                   "menge": parse_sap_number(str(ch.GetCell(i, mg).Text or ""), self.cfg.sap_decimal_sep) if mg is not None else 0.0})
                     try:
@@ -408,7 +412,7 @@ class Me5a:
         if res is None:
             raise SapError(f"PR item overview not found on screen {s.screen_info()}. Controls seen: "
                            f"{getattr(self, '_scan_seen', [])} (send me this text)")
-        self.note(f"[ME5A] PR shows {len(res[0])} item(s): {[i['item'] for i in res[0]]}, selected row {res[1]}")
+        self.note(f"[ME5A] PR shows {len(res[0])} item(s): {[(i['item'], i.get('vendor', '')) for i in res[0]]}")
         return res
 
     @staticmethod
@@ -482,9 +486,8 @@ class Me21n:
         self.note(f"Document type {hit[0]} '{want}'")
 
     def set_vendor(self, vendor: str) -> None:
+        # as recorded: vendor and purchasing organisation are typed first, ONE Enter follows (set_org_data)
         self.s.set_field("MEPO_TOPLINE-SUPERFIELD", vendor)
-        self.s.enter()
-        handle_messages(self.s, "vendor", self.note, ignore=EARLY_OK)
 
     def _header_field(self, name: str):
         """Header fields sit on different tabs (Org. Data ...). Try the current tab, then every header tab."""

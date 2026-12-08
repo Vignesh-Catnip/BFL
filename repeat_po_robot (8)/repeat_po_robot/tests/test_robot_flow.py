@@ -51,8 +51,12 @@ class FakeMe5a:
     def read_rows(self): return PRS
     def _in_list(self): return False                     # the robot has left ME5A -> list is started again per PR
     def resolve_items(self, rows):
-        for pr in sorted({r.pr_number for r in rows if r.vendor}): CALLS.append(("open_pr", pr))
         return rows
+
+    def _open_and_read(self, r):
+        CALLS.append(("open_pr", r.pr_number))
+        return [{"item": x.pr_item, "vendor": x.vendor, "matnr": x.material, "menge": x.quantity}
+                for x in self.read_rows() if x.pr_number == r.pr_number and x.vendor], 0
 
 
 class FakeMe21n:

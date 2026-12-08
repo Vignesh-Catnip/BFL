@@ -184,7 +184,31 @@ class RepeatPOLibrary:
         if not any(r.vendor for r in pr_rows):
             raise PODataError(f"PR {pr_number} has no line with a Desired Vendor in the ME5A list any more "
                               f"(already processed or changed meanwhile)")
-        items = [r for r in me5a.resolve_items(pr_rows) if r.vendor]
+        # open the PR once (double-click), read its items, F3 back. Count = items of the PR with this vendor code.
+        vendor_rows = [r for r in pr_rows if r.vendor]
+        vendors: dict[str, PrRow] = {}
+        for r in vendor_rows:
+            vendors.setdefault(r.vendor.strip().lstrip("0"), r)
+        info, _cur = me5a._open_and_read(vendor_rows[0])
+        info = [i for i in info if str(i.get("item", "")).strip()]
+        if not info:
+            raise SapError(f"PR {pr_number}: no items found in the PR display")
+        has_vendor_col = any(str(i.get("vendor", "")).strip() for i in info)
+        items: list[PrRow] = []
+        for key, first in vendors.items():
+            if has_vendor_col:
+                mine = [i for i in info if str(i.get("vendor", "")).strip().lstrip("0") == key]
+            elif len(vendors) == 1:
+                mine = info
+            else:
+                raise PODataError(f"PR {pr_number} has several vendors {sorted(vendors)} but the PR display shows no "
+                                  f"Desired Vendor column - cannot tell which item belongs to which vendor")
+            if not mine:
+                raise PODataError(f"PR {pr_number}: no item with vendor {first.vendor} in the PR display")
+            for i in mine:
+                items.append(PrRow(pr_number=first.pr_number, pr_item=i["item"], desired_vendor=first.desired_vendor,
+                                   fixed_vendor=first.fixed_vendor, purch_group=first.purch_group,
+                                   material=i.get("matnr", ""), quantity=i.get("menge", 0.0), grid_row=first.grid_row))
         items.sort(key=lambda r: norm_item(r.pr_item).zfill(5))
         pairs = []
         for r in items:
