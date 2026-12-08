@@ -1,0 +1,205 @@
+"""
+Central configuration for the KTFL Repeat PO robot.
+
+Every value can be overridden with an environment variable (or a .env file in the
+project root). Passwords are NEVER stored in code - set them as environment variables
+or in the Windows credential store / Orchestrator vault and export them before the run.
+"""
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load_dotenv(path: Path) -> None:
+    """Minimal .env loader. Real environment variables always win."""
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key, val = key.strip(), val.strip()
+        if val[:1] in ('"', "'") and val.find(val[0], 1) > 0:
+            val = val[1:val.find(val[0], 1)]
+        else:
+            val = re.split(r"\s+#", val, maxsplit=1)[0].strip()
+        os.environ.setdefault(key, val)
+
+
+def _env(name: str, default: str = "") -> str:
+    return os.environ.get(name, default).strip()
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    v = _env(name, "")
+    return default if v == "" else v.lower() in ("1", "true", "yes", "y", "on")
+
+
+def _env_float(name: str, default: float) -> float:
+    v = _env(name, "")
+    try:
+        return default if v == "" else float(v)
+    except ValueError:
+        raise ValueError(f"{name} must be a number, got '{v}'") from None
+
+
+def _env_int(name: str, default: int) -> int:
+    v = _env(name, "")
+    try:
+        return default if v == "" else int(v)
+    except ValueError:
+        raise ValueError(f"{name} must be a whole number, got '{v}'") from None
+
+
+VALID_MODES = ("CHECK", "CREATE")
+
+
+@dataclass
+class Config:
+    # ---- SAP GUI -------------------------------------------------------------------------
+    sap_logon_exe: str = r"C:\Program Files\SAP\FrontEnd\SAPGUI\saplogon.exe"
+    sap_connection: str = ""              # SAP Logon pad entry description, e.g. "KTFL PRD"
+    sap_client: str = "150"
+    sap_user: str = ""
+    sap_password: str = ""
+    sap_language: str = "EN"
+    sap_multi_logon_option: str = "2"     # 1 = end other sessions, 2 = continue
+
+    # number / date format of the SAP user (SU3 -> Defaults)
+    sap_decimal_sep: str = "."
+    sap_date_format: str = "%d.%m.%Y"
+
+    # ---- ME5A filters (PR List) ----------------------------------------------------------
+    material_filter: str = "Z*"                       # material number pattern
+    purchasing_groups: str = "07,33,19"               # comma-separated purchasing group codes
+    released_only: bool = True                        # only released PRs
+
+    # ---- PO Creation (ME21N) -------------------------------------------------------------
+    # CHECK  = fill + press Check (validate), do NOT save   (safe default for UAT)
+    # CREATE = fill + Check + Save
+    mode: str = "CHECK"
+    po_doc_type: str = "Subcontract PO - Local"       # drop-down text or key of the PO document type
+    po_purch_org: str = "BFLH"                        # AS-IS step 6: purchasing organisation typed on ME21N
+    expected_purch_org: str = "PFH"                   # AS-IS step 8: value to VERIFY after PR is pulled in ("" = skip check)
+    expected_purch_group: str = ""                    # "" = just take what the PR brings
+    company_code: str = "2000"
+    approval_threshold: float = 0.0                   # PO value above this is NOT saved (APPROVAL_REQUIRED). 0 = off. TBC with process owner
+    delivery_start_offset_days: int = 0               # first item delivery date = today + this
+    delivery_step_days: int = 1                       # each next item = previous + this ("sequentially from current date")
+    default_gross_price: float = 100.0                  # used when the input file has no price (AS-IS used Rs 100). 0 = price required
+
+    # ME21N item-overview column technical names (change in .env if your layout differs)
+    col_pr: str = "MEPO1211-BANFN"
+    col_pr_item: str = "MEPO1211-BNFPO"
+    col_gross_price: str = "MEPO1211-BRTWR"
+    col_net_price: str = "MEPO1211-NETPR"
+    col_delivery_date: str = "MEPO1211-EEIND"
+    discount_condition: str = "RA01"                  # condition type used for the % discount (Conditions tab)
+
+    # "" = full flow | "DELIVERY_DATE" = go up to the delivery-date edit, then leave ME21N (no Check, no Save)
+    stop_after: str = ""
+
+    # ---- Input file (Buyer's negotiated rates) -------------------------------------------
+    input_file: str = ""                              # Excel/CSV: PR_NUMBER, PR_ITEM, GROSS_PRICE, DISCOUNT_PCT, NEGOTIATED_RATE
+    input_sheet: str = ""                             # "" = first sheet
+
+    # ---- ME9F (PO output) ----------------------------------------------------------------
+    run_me9f: bool = True
+    output_type: str = "NEU"                          # message type to process in ME9F
+
+    # ---- Report / buyer notification -----------------------------------------------------
+    smtp_host: str = ""                               # "" = no e-mail, report file only
+    smtp_port: int = 25
+    mail_from: str = ""
+    mail_to: str = ""                                 # comma separated Buyer addresses
+
+    # ---- Timing / output -----------------------------------------------------------------
+    wait_timeout: float = 30.0
+    sap_response_timeout: float = 15.0
+    sap_hard_restart: bool = True
+    sap_kill_seconds: float = 30.0
+    save_wait_timeout: float = 30.0
+    poll_interval: float = 0.3
+    screenshots: bool = False                         # PO_SCREENSHOTS=true -> PNG of the SAP screen at key steps / errors
+    step_delay: float = 0.0                           # seconds to pause on every step (watch mode)
+    max_retries: int = 1                              # retry a PR once on SAP/tech error
+    batch_limit: int = 100                            # max PRs per run
+    output_dir: Path = field(default_factory=lambda: PROJECT_ROOT / "output")
+
+    def validate(self) -> None:
+        self.mode = self.mode.upper()
+        if self.mode not in VALID_MODES:
+            raise ValueError(f"PO_MODE must be one of {VALID_MODES}, got '{self.mode}'")
+        if self.sap_decimal_sep not in (".", ","):
+            raise ValueError("SAP_DECIMAL_SEP must be '.' or ','")
+        if self.stop_after not in ("", "DELIVERY_DATE"):
+            raise ValueError("PO_STOP_AFTER must be empty or DELIVERY_DATE")
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        if self.screenshots:
+            (self.output_dir / "screenshots").mkdir(parents=True, exist_ok=True)
+
+    @property
+    def purchasing_group_list(self) -> list[str]:
+        return [g.strip() for g in self.purchasing_groups.split(",") if g.strip()]
+
+
+def load_config() -> Config:
+    _load_dotenv(PROJECT_ROOT / ".env")
+    c = Config(
+        sap_logon_exe=_env("SAP_LOGON_EXE", Config.sap_logon_exe),
+        sap_connection=_env("SAP_CONNECTION", ""),
+        sap_client=_env("SAP_CLIENT", Config.sap_client),
+        sap_user=_env("SAP_USER", ""),
+        sap_password=_env("SAP_PASSWORD", ""),
+        sap_language=_env("SAP_LANGUAGE", Config.sap_language),
+        sap_multi_logon_option=_env("SAP_MULTI_LOGON_OPTION", Config.sap_multi_logon_option),
+        sap_decimal_sep=_env("SAP_DECIMAL_SEP", Config.sap_decimal_sep),
+        sap_date_format=_env("SAP_DATE_FORMAT", Config.sap_date_format),
+        material_filter=_env("PO_MATERIAL_FILTER", Config.material_filter),
+        purchasing_groups=_env("PO_PURCHASING_GROUPS", Config.purchasing_groups),
+        released_only=_env_bool("PO_RELEASED_ONLY", Config.released_only),
+        mode=_env("PO_MODE", Config.mode),
+        po_doc_type=_env("PO_DOC_TYPE", Config.po_doc_type),
+        po_purch_org=_env("PO_PURCH_ORG", Config.po_purch_org),
+        expected_purch_org=_env("PO_EXPECTED_PURCH_ORG", Config.expected_purch_org),
+        expected_purch_group=_env("PO_EXPECTED_PURCH_GROUP", Config.expected_purch_group),
+        company_code=_env("PO_COMPANY_CODE", Config.company_code),
+        approval_threshold=_env_float("PO_APPROVAL_THRESHOLD", Config.approval_threshold),
+        delivery_start_offset_days=_env_int("PO_DELIVERY_START_OFFSET_DAYS", Config.delivery_start_offset_days),
+        delivery_step_days=_env_int("PO_DELIVERY_STEP_DAYS", Config.delivery_step_days),
+        default_gross_price=_env_float("PO_DEFAULT_GROSS_PRICE", Config.default_gross_price),
+        col_pr=_env("PO_COL_PR", Config.col_pr),
+        col_pr_item=_env("PO_COL_PR_ITEM", Config.col_pr_item),
+        col_gross_price=_env("PO_COL_GROSS_PRICE", Config.col_gross_price),
+        col_net_price=_env("PO_COL_NET_PRICE", Config.col_net_price),
+        col_delivery_date=_env("PO_COL_DELIVERY_DATE", Config.col_delivery_date),
+        discount_condition=_env("PO_DISCOUNT_CONDITION", Config.discount_condition),
+        stop_after=_env("PO_STOP_AFTER", "").upper(),
+        input_file=_env("PO_INPUT_FILE", ""),
+        input_sheet=_env("PO_INPUT_SHEET", ""),
+        run_me9f=_env_bool("PO_RUN_ME9F", Config.run_me9f),
+        output_type=_env("PO_OUTPUT_TYPE", Config.output_type),
+        smtp_host=_env("PO_SMTP_HOST", ""),
+        smtp_port=_env_int("PO_SMTP_PORT", Config.smtp_port),
+        mail_from=_env("PO_MAIL_FROM", ""),
+        mail_to=_env("PO_MAIL_TO", ""),
+        wait_timeout=_env_float("PO_WAIT_TIMEOUT", Config.wait_timeout),
+        sap_response_timeout=_env_float("PO_SAP_RESPONSE_TIMEOUT", Config.sap_response_timeout),
+        sap_hard_restart=_env_bool("PO_SAP_HARD_RESTART", Config.sap_hard_restart),
+        sap_kill_seconds=_env_float("PO_SAP_KILL_SECONDS", Config.sap_kill_seconds),
+        save_wait_timeout=_env_float("PO_SAVE_WAIT_TIMEOUT", Config.save_wait_timeout),
+        poll_interval=_env_float("PO_POLL_INTERVAL", Config.poll_interval),
+        screenshots=_env_bool("PO_SCREENSHOTS", Config.screenshots),
+        step_delay=_env_float("PO_STEP_DELAY", Config.step_delay),
+        max_retries=_env_int("PO_MAX_RETRIES", Config.max_retries),
+        batch_limit=_env_int("PO_BATCH_LIMIT", Config.batch_limit),
+        output_dir=Path(_env("PO_OUTPUT_DIR", str(PROJECT_ROOT / "output"))),
+    )
+    c.validate()
+    return c

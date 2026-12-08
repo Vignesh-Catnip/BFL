@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.4 on win32)" generated="2026-12-08T14:02:58.598074" rpa="true" schemaversion="5">
+<suite id="s1" name="Repeat Po" source="C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot\tasks\repeat_po.robot">
+<kw name="Start Robot" type="SETUP">
+<kw name="Initialize Repeat PO Robot" owner="RepeatPOLibrary">
+<msg time="2026-12-08T14:02:58.708582" level="INFO">Repeat PO | mode CHECK | doc type 'Subcontract PO - Local' | purch org BFLH | groups 07,33,19 | material Z* | input -</msg>
+<status status="PASS" start="2026-12-08T14:02:58.706558" elapsed="0.002356"/>
+</kw>
+<status status="PASS" start="2026-12-08T14:02:58.705976" elapsed="0.003058"/>
+</kw>
+<test id="s1-t1" name="Create Repeat Purchase Orders" line="30">
+<kw name="Read Buyer Input File" owner="RepeatPOLibrary">
+<msg time="2026-12-08T14:02:58.710134" level="INFO">No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)</msg>
+<msg time="2026-12-08T14:02:58.710485" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${INPUT_FILE}</arg>
+<doc>TO-BE step 1. Raises PODataError (run stops, nothing touched in SAP) when the file is missing / invalid.</doc>
+<status status="PASS" start="2026-12-08T14:02:58.709917" elapsed="0.000608"/>
+</kw>
+<kw name="Connect To SAP" owner="RepeatPOLibrary">
+<msg time="2026-12-08T14:03:01.308405" level="INFO">&gt; Press Enter</msg>
+<msg time="2026-12-08T14:03:01.308704" level="FAIL">SAP logon failed: Client 150 is not available in this system</msg>
+<status status="FAIL" start="2026-12-08T14:02:58.710989" elapsed="2.601659">SAP logon failed: Client 150 is not available in this system</status>
+</kw>
+<kw name="Load PR List From SAP" owner="RepeatPOLibrary">
+<doc>ME5A: material / purchasing-group filter, released PRs only, read the ALV grid.</doc>
+<status status="NOT RUN" start="2026-12-08T14:03:01.315130" elapsed="0.000569"/>
+</kw>
+<kw name="Match Input With PR List" owner="RepeatPOLibrary">
+<var>${groups}</var>
+<doc>TO-BE decision 'Source of Supply available?'. Lines without one are logged as EXCEPTION and skipped.
+Returns {vendor: [(PoLine, PrRow), ...]} - one PO per vendor.</doc>
+<status status="NOT RUN" start="2026-12-08T14:03:01.317217" elapsed="0.000062"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Process One PO">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
+A SAP / technical failure BEFORE saving is tried once more straight away;
+a data / validation problem and anything after Save is never retried.</doc>
+<status status="NOT RUN" start="2026-12-08T14:03:01.319897" elapsed="0.000053"/>
+</kw>
+<var name="${vendor}"/>
+<var name="${pairs}"/>
+<status status="NOT RUN" start="2026-12-08T14:03:01.319376" elapsed="0.000669"/>
+</iter>
+<var>${vendor}</var>
+<var>${pairs}</var>
+<value>&amp;{groups}</value>
+<status status="NOT RUN" start="2026-12-08T14:03:01.319212" elapsed="0.000879"/>
+</for>
+<kw name="Run ME9F For Created POs" owner="RepeatPOLibrary">
+<doc>Output of every PO created in this run. A failure here NEVER changes the PO status (it exists).</doc>
+<status status="NOT RUN" start="2026-12-08T14:03:01.322481" elapsed="0.000874"/>
+</kw>
+<doc>Main entry point - the whole TO-BE flow.</doc>
+<status status="FAIL" start="2026-12-08T14:02:58.709133" elapsed="2.620207">SAP logon failed: Client 150 is not available in this system</status>
+</test>
+<kw name="Stop Robot" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Reset SAP Screen" owner="RepeatPOLibrary">
+<status status="PASS" start="2026-12-08T14:03:01.338863" elapsed="0.000110"/>
+</kw>
+<arg>Reset SAP Screen</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-08T14:03:01.338308" elapsed="0.000727"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Write Report And Notify Buyer" owner="RepeatPOLibrary">
+<msg time="2026-12-08T14:03:02.036571" level="INFO">Repeat PO run (CHECK mode): 0 PR line(s)</msg>
+<msg time="2026-12-08T14:03:02.037069" level="INFO">Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot\output\repeat_po_report_20261208_140301.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only</msg>
+<doc>Step 15: Excel report of every PR line + mail to the Buyer when SMTP is configured.</doc>
+<status status="PASS" start="2026-12-08T14:03:01.339742" elapsed="0.700227"/>
+</kw>
+<arg>Write Report And Notify Buyer</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-08T14:03:01.339331" elapsed="0.700748"/>
+</kw>
+<kw name="Close Connections" owner="RepeatPOLibrary">
+<status status="PASS" start="2026-12-08T14:03:02.040280" elapsed="0.000214"/>
+</kw>
+<status status="PASS" start="2026-12-08T14:03:01.337309" elapsed="0.703359"/>
+</kw>
+<doc>KTFL - Repeat PO robot  (PR -&gt; PO creation)      TO-BE flowchart "Repeat PO TO-BE"
+
+1. Read the Buyer's input file (PR, item, gross price, discount, negotiated rate)
+2. SAP: ME5A - open, released PRs of the purchasing groups, material Z*
+3. Per input line: Source of Supply (vendor) available?  NO -&gt; exception, Buyer notified, PR skipped
+4. Per vendor: ME21N - Subcontract PO - Local, PR + item, price / discount, delivery dates,
+   Check (validation error -&gt; Buyer notified), Save -&gt; PO number
+5. ME9F output for the new POs
+6. Report to the Buyer (Excel + optional e-mail)
+
+PO_MODE = CHECK (default: everything is filled and validated, nothing saved) | CREATE (saves POs)
+Run:  run_repeat_po.bat      or      robot --outputdir output tasks\repeat_po.robot
+
+Variables (optional, via CLI):
+  -v INPUT_FILE:C:\path\to\buyer_input.xlsx    overrides PO_INPUT_FILE from .env</doc>
+<status status="FAIL" start="2026-12-08T14:02:58.601485" elapsed="3.439228"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tasks</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Repeat Po" id="s1" pass="0" fail="1" skip="0">Repeat Po</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

@@ -1,53 +1,20 @@
-If Not IsObject(application) Then
-   Set SapGuiAuto  = GetObject("SAPGUI")
-   Set application = SapGuiAuto.GetScriptingEngine
-End If
-If Not IsObject(connection) Then
-   Set connection = application.Children(0)
-End If
-If Not IsObject(session) Then
-   Set session    = connection.Children(0)
-End If
-If IsObject(WScript) Then
-   WScript.ConnectObject session,     "on"
-   WScript.ConnectObject application, "on"
-End If
-session.findById("wnd[0]").maximize
-session.findById("wnd[0]/usr/txtRSYST-BNAME").text = "krp28689"
-session.findById("wnd[0]/usr/pwdRSYST-BCODE").text = "********"
-session.findById("wnd[0]/usr/pwdRSYST-BCODE").setFocus
-session.findById("wnd[0]/usr/pwdRSYST-BCODE").caretPosition = 10
-session.findById("wnd[0]").sendVKey 0
-session.findById("wnd[0]/tbar[0]/okcd").text = "ME5A"
-session.findById("wnd[0]").sendVKey 0
-session.findById("wnd[0]/usr/ctxtBA_MATNR-LOW").text = "Z*"
-session.findById("wnd[0]/usr/ctxtBA_MATNR-LOW").setFocus
-session.findById("wnd[0]/usr/ctxtBA_MATNR-LOW").caretPosition = 2
-session.findById("wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH").press
-session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,0]").text = "07"
-session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,1]").text = "33"
-session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,2]").text = "19"
-session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,3]").setFocus
-session.findById("wnd[1]/usr/tabsTAB_STRIP/tabpSIVA/ssubSCREEN_HEADER:SAPLALDB:3010/tblSAPLALDBSINGLE/ctxtRSCSEL_255-SLOW_I[1,3]").caretPosition = 0
-session.findById("wnd[1]/tbar[0]/btn[8]").press
-session.findById("wnd[0]/usr/chkP_FREIG").selected = true
-session.findById("wnd[0]/usr/chkP_FREIG").setFocus
-session.findById("wnd[0]/tbar[1]/btn[8]").press
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").setCurrentCell -1,"LIFNR"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleRow = 18
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleColumn = "ERDAT"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").selectColumn "LIFNR"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").setCurrentCell 0,"BANFN"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleRow = 0
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").firstVisibleColumn = "BANFN"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").clearSelection
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").selectedRows = "0"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").doubleClickCurrentCell
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0016/subSUB3:SAPLMEVIEWS:1100/subSUB1:SAPLMEVIEWS:4002/btnDYN_4000-BUTTON").press
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0015/subSUB3:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEGUI:1301/subSUB2:SAPLMEGUI:3303/tabsREQ_ITEM_DETAIL/tabpTABREQDT7").select
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:3327/txtMEREQ_TOPLINE-BANFN_EXT").setFocus
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:3327/txtMEREQ_TOPLINE-BANFN_EXT").caretPosition = 10
-session.findById("wnd[0]").sendVKey 0
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:3327/txtMEREQ_TOPLINE-BANFN_EXT").caretPosition = 5
-session.createSession
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB0:SAPLMEGUI:0030/subSUB1:SAPLMEGUI:3327/txtMEREQ_TOPLINE-BANFN_EXT").caretPosition = 10
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot>python -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO - Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+SAP logon failed: Client 150 is not available in this system
+------------------------------------------------------------------------------
+Repeat PO run (CHECK mode): 0 PR line(s)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot\output\repeat_po_report_20261208_140301.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot\output\report.html
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot\repeat_po_robot>
