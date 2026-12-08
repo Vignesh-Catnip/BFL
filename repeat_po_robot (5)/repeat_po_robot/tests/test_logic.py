@@ -277,3 +277,32 @@ def test_back_to_list_waits_and_retries_f3(monkeypatch):
     m.open_and_filter = lambda: (restarted.append(1), setattr(m.s, "need", 0))[0]
     m._back_to_list()
     assert restarted == [1]
+
+
+def test_logon_reports_closed_connection():
+    import pytest
+    from repeat_po import logon as lg
+    from repeat_po.sapgui import SapLogonError
+
+    class Sess:
+        class Info:
+            @property
+            def User(self): return ""
+            Program = "SAPMSYST"
+        Info = Info()
+
+    class S:
+        s = Sess()
+        def exists(self, i): return i == "wnd[0]/usr/txtRSYST-BNAME"
+        def find(self, i): return _FakeEl()
+        def enter(self, wnd=0): pass
+        def status(self): return "", ""
+        def popup_open(self): return False
+        def screen_info(self): return "?"                 # session unreadable = SAP closed the connection
+    with pytest.raises(SapLogonError, match="closed the connection"):
+        lg.logon(S(), Config(sap_user="u", sap_password="p"))
+
+
+def test_describe_sessions_never_raises():
+    from repeat_po.logon import describe_sessions
+    assert "unavailable" in describe_sessions(object())

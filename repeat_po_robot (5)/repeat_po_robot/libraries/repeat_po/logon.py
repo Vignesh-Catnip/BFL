@@ -22,6 +22,31 @@ class _Retry(Exception):
     pass
 
 
+def describe_sessions(app) -> str:
+    """One line per SAP connection / session - goes into logon error messages so a failure can be understood."""
+    parts = []
+    try:
+        for ci in range(app.Children.Count):
+            conn = app.Children.ElementAt(ci)
+            desc = str(getattr(conn, "Description", "?"))
+            sess_txt = []
+            for si in range(conn.Children.Count):
+                try:
+                    i = conn.Children.ElementAt(si).Info
+                    sess_txt.append(f"{i.SystemName}/{i.Client}/user '{i.User}'/{i.Transaction or i.Program}")
+                except Exception:
+                    sess_txt.append("unreadable (closed?)")
+            parts.append(f"[{desc}: {'; '.join(sess_txt) or 'no session'}]")
+    except Exception as exc:
+        return f"unavailable ({exc})"
+    return " ".join(parts) or "no SAP connection open"
+
+
+def _with_sessions(exc: Exception, app) -> Exception:
+    return type(exc)(f"{exc} | SAP connections: {describe_sessions(app)} | "
+                     f"SAP_CONNECTION is the Logon-pad entry name, SAP_CLIENT/SAP_USER must be the ones you use by hand")
+
+
 def connect_sap(cfg: Config) -> SapSession:
     if dismiss_crash_dialogs():
         log.warning("closed a SAP GUI crash dialog before connecting")
@@ -69,8 +94,8 @@ def connect_sap(cfg: Config) -> SapSession:
                             s.find("wnd[0]").Maximize()
                             logon(s, cfg)
                             return s
-                        except SapLogonError:
-                            raise
+                        except SapLogonError as exc:
+                            raise _with_sessions(exc, app) from exc
                         except Exception as exc:
                             log.warning("open logon window unusable (%s) - closing it", exc)
                             try:
@@ -98,6 +123,10 @@ def connect_sap(cfg: Config) -> SapSession:
     try:
         s.find("wnd[0]").Maximize()
         logon(s, cfg)
+    except SapError as exc:
+        seen = describe_sessions(app)
+        close_sap(s)
+        raise type(exc)(f"{exc} | SAP connections at that moment: {seen}") from exc
     except Exception:
         close_sap(s)
         raise
@@ -145,7 +174,13 @@ def logon(s: SapSession, cfg: Config) -> None:
         s.enter()
 
     deadline = time.time() + 40.0                          # logon can take a while (popups, license info, slow server)
+    dead = 0
     while time.time() < deadline:
+        dead = dead + 1 if s.screen_info() == "?" else 0
+        if dead >= 6:                                      # ~3 s: the session cannot be read any more
+            raise SapLogonError("SAP closed the connection during logon - wrong password / locked user / wrong client? "
+                                "Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env "
+                                "(a locked user must be unlocked in SU01)")
         mt, txt = s.status()
         popup = s.popup_open()
         if mt in ("E", "A") and not _logged_on(s.s) and not popup:
