@@ -144,23 +144,28 @@ def logon(s: SapSession, cfg: Config) -> None:
             s.find("wnd[0]/usr/txtRSYST-LANGU").Text = cfg.sap_language
         s.enter()
 
-    for _ in range(6):                                   # popups after logon
+    deadline = time.time() + 40.0                          # logon can take a while (popups, license info, slow server)
+    while time.time() < deadline:
         mt, txt = s.status()
-        if mt in ("E", "A") and not _logged_on(s.s):
+        popup = s.popup_open()
+        if mt in ("E", "A") and not _logged_on(s.s) and not popup:
             raise SapLogonError(f"SAP logon failed: {txt}")
-        if not s.popup_open():
-            break
-        if s.exists("wnd[1]/usr/pwdRSYST-NCODE"):
-            raise SapLogonError("SAP asks for a NEW password for the robot user - change it manually")
-        opt = f"wnd[1]/usr/radMULTI_LOGON_OPT{cfg.sap_multi_logon_option}"
-        if s.exists(opt):
-            s.find(opt).Select()
-        if s.exists("wnd[1]/tbar[0]/btn[0]"):
-            s.find("wnd[1]/tbar[0]/btn[0]").Press()
-            s.wait_ready()
-        else:
-            s.enter(1)
+        if popup:
+            if s.exists("wnd[1]/usr/pwdRSYST-NCODE"):
+                raise SapLogonError("SAP asks for a NEW password for the robot user - change it manually")
+            opt = f"wnd[1]/usr/radMULTI_LOGON_OPT{cfg.sap_multi_logon_option}"
+            if s.exists(opt):
+                s.find(opt).Select()
+            if s.exists("wnd[1]/tbar[0]/btn[0]"):
+                s.find("wnd[1]/tbar[0]/btn[0]").Press()
+                s.wait_ready()
+            else:
+                s.enter(1)
+            continue
+        if _logged_on(s.s):
+            return
+        time.sleep(0.5)
 
-    if not _logged_on(s.s):
-        _, txt = s.status()
-        raise SapError(f"SAP logon not completed ({txt or 'still on logon screen'})")
+    _, txt = s.status()
+    raise SapError(f"SAP logon not completed after 40 s (screen {s.screen_info()}, status '{txt}', "
+                   f"popup '{s.popup_text() if s.popup_open() else ''}') - check SAP_CONNECTION / SAP_CLIENT / SAP_USER / SAP_PASSWORD")

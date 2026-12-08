@@ -285,8 +285,9 @@ class Me5a:
         """Double-click the ME5A line (BANFN cell), read the items of the PR display, come back with F3."""
         s = self.s
         grid = s.find(self.GRID)
-        self.note(f"[ME5A] open PR {r.pr_number} (list row {r.grid_row + 1}, desired vendor {r.vendor})")
-        s.grid_double_click(grid, r.grid_row, "BANFN")
+        row = self._locate_row(grid, r)
+        self.note(f"[ME5A] open PR {r.pr_number} (list row {row + 1}, desired vendor {r.vendor})")
+        s.grid_double_click(grid, row, "BANFN")
         if s.popup_open():
             self.note(f"[ME5A] popup: {s.popup_text()}")
             s.enter(1)
@@ -295,21 +296,46 @@ class Me5a:
         finally:
             self._back_to_list()
 
-    def _back_to_list(self) -> None:
+    def _in_list(self) -> bool:
         s = self.s
-        s.vkey(3)                                                  # F3 back to the ME5A list
-        for _ in range(3):
-            if not s.popup_open():
-                break
-            for btn in ("wnd[1]/usr/btnSPOP-OPTION2", "wnd[1]/usr/btnSPOP-OPTION1", "wnd[1]/tbar[0]/btn[0]"):
-                if s.exists(btn):                                  # 'leave without saving?' -> No data was changed
-                    s.find(btn).Press()
-                    s.wait_ready()
+        return s.find(self.GRID, required=False) is not None and s.transaction().upper().startswith("ME5A")
+
+    def _back_to_list(self) -> None:
+        """F3 from the PR display back to the ME5A list. SAP needs a moment to change screen, so the list is awaited;
+        a second F3 is tried, and as the last resort ME5A is started again with the same selection."""
+        s = self.s
+        for attempt in (1, 2):
+            s.vkey(3)                                              # F3 = Back
+            for _ in range(3):                                     # 'leave without saving?' etc.
+                if not s.popup_open():
                     break
-            else:
-                s.vkey(12, wnd=1)
-        if s.find(self.GRID, required=False) is None:
+                for btn in ("wnd[1]/usr/btnSPOP-OPTION2", "wnd[1]/usr/btnSPOP-OPTION1", "wnd[1]/tbar[0]/btn[0]"):
+                    if s.exists(btn):                              # display only - nothing was changed
+                        s.find(btn).Press()
+                        s.wait_ready()
+                        break
+                else:
+                    s.vkey(12, wnd=1)
+            deadline = time.time() + 8.0
+            while time.time() < deadline:
+                if self._in_list():
+                    return
+                time.sleep(0.4)
+            self.note(f"[ME5A] still on {s.screen_info()} after F3 (try {attempt})")
+        self.note("[ME5A] could not go back with F3 - starting ME5A again")
+        self.open_and_filter()
+        if not self._in_list():
             raise SapError(f"Back to the ME5A list failed (screen {s.screen_info()})")
+
+    def _locate_row(self, grid, r: PrRow) -> int:
+        """Row of the PR in the grid. After ME5A was restarted the order is the same, but check and search to be sure."""
+        s = self.s
+        if s.grid_cell_value(grid, r.grid_row, "BANFN") == r.pr_number:
+            return r.grid_row
+        for i in range(s.grid_row_count(grid)):
+            if s.grid_cell_value(grid, i, "BANFN") == r.pr_number:
+                return i
+        raise SapError(f"PR {r.pr_number} is not in the ME5A list any more")
 
     def _scan_item_overview(self):
         """(items, current_row) of the PR item overview, or None when no item overview is visible."""

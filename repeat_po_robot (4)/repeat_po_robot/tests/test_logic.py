@@ -217,3 +217,63 @@ def test_purch_group_message_is_ignored_early_but_other_errors_raise():
         handle_messages(S(("E", "Enter Purch. Group")), "vendor", notes.append)           # not ignored by default
     with pytest.raises(SapError, match="Vendor blocked"):
         handle_messages(S(("E", "Vendor blocked")), "vendor", notes.append, ignore=EARLY_OK)
+
+
+class _FakeEl:
+    Text = ""
+    def Select(self): pass
+    def Press(self): pass
+
+
+class _Info:
+    def __init__(self, owner): self._o = owner
+    @property
+    def User(self): return "KRP" if self._o.polls >= self._o.after else ""
+    Program = "SAPLSMTR"
+
+
+def test_logon_waits_until_finished():
+    """Logon that needs ~4 polls to complete must not be reported as 'still on logon screen'."""
+    from repeat_po import logon as lg
+
+    class Sess:                       # the COM session
+        def __init__(self): self.polls, self.after, self.Info = 0, 4, _Info(self)
+
+    class S:                          # SapSession stand-in
+        def __init__(self): self.s = Sess(); self.typed = {}
+        def exists(self, i): return i == "wnd[0]/usr/txtRSYST-BNAME"
+        def find(self, i): self.typed[i] = 1; return _FakeEl()
+        def enter(self, wnd=0): pass
+        def status(self): self.s.polls += 1; return "", ""
+        def popup_open(self): return False
+        def screen_info(self): return "X"
+    s = S()
+    lg.logon(s, Config(sap_user="u", sap_password="p"))
+    assert s.s.polls >= 4
+
+
+def test_back_to_list_waits_and_retries_f3(monkeypatch):
+    from repeat_po import po_screen as ps
+    monkeypatch.setattr(ps.time, "sleep", lambda x: None)
+
+    class S:
+        def __init__(self, list_after_f3): self.f3, self.need, self.checks = 0, list_after_f3, 0
+        def vkey(self, k, wnd=0): self.f3 += 1 if k == 3 else 0
+        def popup_open(self): return False
+        def exists(self, i): return False
+        def screen_info(self): return "ME53N"
+        def find(self, i, required=True):
+            return object() if self.f3 >= self.need else None
+        def transaction(self): return "ME5A" if self.f3 >= self.need else "ME53N"
+
+    m = ps.Me5a(S(2), Config(), lambda t: None)                # needs the SECOND F3
+    ticks = iter(range(10_000))
+    monkeypatch.setattr(ps.time, "time", lambda: next(ticks) * 0.5)
+    m._back_to_list()
+    assert m.s.f3 == 2
+
+    m = ps.Me5a(S(99), Config(), lambda t: None)               # F3 never works -> ME5A is started again
+    restarted = []
+    m.open_and_filter = lambda: (restarted.append(1), setattr(m.s, "need", 0))[0]
+    m._back_to_list()
+    assert restarted == [1]

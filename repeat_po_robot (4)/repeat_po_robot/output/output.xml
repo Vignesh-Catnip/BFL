@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.14.4 on win32)" generated="2026-12-08T15:36:07.826720" rpa="true" schemaversion="5">
-<suite id="s1" name="Repeat Po" source="C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\tasks\repeat_po.robot">
+<robot generator="Robot 7.5.1 (Python 3.14.4 on win32)" generated="2026-12-08T15:45:00.095315" rpa="true" schemaversion="5">
+<suite id="s1" name="Repeat Po" source="C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (4)\repeat_po_robot\tasks\repeat_po.robot">
 <kw name="Start Robot" type="SETUP">
 <kw name="Initialize Repeat PO Robot" owner="RepeatPOLibrary">
-<msg time="2026-12-08T15:36:07.943540" level="INFO">Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -</msg>
-<status status="PASS" start="2026-12-08T15:36:07.941623" elapsed="0.002340"/>
+<msg time="2026-12-08T15:45:00.223298" level="INFO">Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -</msg>
+<status status="PASS" start="2026-12-08T15:45:00.220237" elapsed="0.003682"/>
 </kw>
-<status status="PASS" start="2026-12-08T15:36:07.941013" elapsed="0.003080"/>
+<status status="PASS" start="2026-12-08T15:45:00.219209" elapsed="0.005110"/>
 </kw>
 <test id="s1-t1" name="Create Repeat Purchase Orders" line="30">
 <kw name="Read Buyer Input File" owner="RepeatPOLibrary">
-<msg time="2026-12-08T15:36:07.944985" level="INFO">No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)</msg>
-<msg time="2026-12-08T15:36:07.945300" level="INFO">${count} = 0</msg>
+<msg time="2026-12-08T15:45:00.225860" level="INFO">No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)</msg>
+<msg time="2026-12-08T15:45:00.226693" level="INFO">${count} = 0</msg>
 <var>${count}</var>
 <arg>${INPUT_FILE}</arg>
 <doc>TO-BE step 1. Raises PODataError (run stops, nothing touched in SAP) when the file is missing / invalid.</doc>
-<status status="PASS" start="2026-12-08T15:36:07.944776" elapsed="0.000553"/>
+<status status="PASS" start="2026-12-08T15:45:00.225539" elapsed="0.001226"/>
 </kw>
 <kw name="Connect To SAP" owner="RepeatPOLibrary">
-<msg time="2026-12-08T15:36:12.891026" level="INFO">&gt; Press Enter</msg>
-<msg time="2026-12-08T15:36:12.891252" level="FAIL">SAP logon not completed (still on logon screen)</msg>
-<status status="FAIL" start="2026-12-08T15:36:07.945845" elapsed="4.947588">SAP logon not completed (still on logon screen)</status>
+<msg time="2026-12-08T15:45:45.240293" level="INFO">&gt; Press Enter</msg>
+<msg time="2026-12-08T15:45:45.240501" level="FAIL">SAP logon not completed after 40 s (screen ?, status '', popup '') - check SAP_CONNECTION / SAP_CLIENT / SAP_USER / SAP_PASSWORD</msg>
+<status status="FAIL" start="2026-12-08T15:45:00.227227" elapsed="45.015744">SAP logon not completed after 40 s (screen ?, status '', popup '') - check SAP_CONNECTION / SAP_CLIENT / SAP_USER / SAP_PASSWORD</status>
 </kw>
 <kw name="Load PR List From SAP" owner="RepeatPOLibrary">
 <doc>ME5A: material / purchasing-group filter, released PRs only, read the ALV grid.</doc>
-<status status="NOT RUN" start="2026-12-08T15:36:12.893879" elapsed="0.000038"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.243537" elapsed="0.000047"/>
 </kw>
 <kw name="Match Input With PR List" owner="RepeatPOLibrary">
 <var>${groups}</var>
 <doc>TO-BE decision 'Source of Supply available?'. Lines without one are logged as EXCEPTION and skipped.
 Returns {vendor: [(PoLine, PrRow), ...]} - one PO per vendor.</doc>
-<status status="NOT RUN" start="2026-12-08T15:36:12.895928" elapsed="0.000025"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.245803" elapsed="0.000049"/>
 </kw>
 <for flavor="IN">
 <iter>
@@ -40,64 +40,64 @@ Returns {vendor: [(PoLine, PrRow), ...]} - one PO per vendor.</doc>
 <doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
 A SAP / technical failure BEFORE saving is tried once more straight away;
 a data / validation problem and anything after Save is never retried.</doc>
-<status status="NOT RUN" start="2026-12-08T15:36:12.896673" elapsed="0.000027"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246634" elapsed="0.000035"/>
 </kw>
 <kw name="Too Many Failures" owner="RepeatPOLibrary">
 <var>${stop}</var>
 <doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
-<status status="NOT RUN" start="2026-12-08T15:36:12.896795" elapsed="0.000017"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246774" elapsed="0.000018"/>
 </kw>
 <if>
 <branch type="IF" condition="${stop}">
 <kw name="Fatal Error" owner="BuiltIn">
 <arg>Several POs failed in a row with SAP errors - run stopped. See the report / log for the error.</arg>
 <doc>Stops the whole execution.</doc>
-<status status="NOT RUN" start="2026-12-08T15:36:12.897005" elapsed="0.000024"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246974" elapsed="0.000017"/>
 </kw>
-<status status="NOT RUN" start="2026-12-08T15:36:12.896892" elapsed="0.000179"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246875" elapsed="0.000181"/>
 </branch>
-<status status="NOT RUN" start="2026-12-08T15:36:12.896865" elapsed="0.000246"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246848" elapsed="0.000240"/>
 </if>
 <var name="${vendor}"/>
 <var name="${pairs}"/>
-<status status="NOT RUN" start="2026-12-08T15:36:12.896291" elapsed="0.000852"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246226" elapsed="0.000890"/>
 </iter>
 <var>${vendor}</var>
 <var>${pairs}</var>
 <value>&amp;{groups}</value>
-<status status="NOT RUN" start="2026-12-08T15:36:12.896109" elapsed="0.001068"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.246037" elapsed="0.001114"/>
 </for>
 <kw name="Run ME9F For Created POs" owner="RepeatPOLibrary">
 <doc>Output of every PO created in this run. A failure here NEVER changes the PO status (it exists).</doc>
-<status status="NOT RUN" start="2026-12-08T15:36:12.897366" elapsed="0.000030"/>
+<status status="NOT RUN" start="2026-12-08T15:45:45.247439" elapsed="0.000033"/>
 </kw>
 <doc>Main entry point - the whole TO-BE flow.</doc>
-<status status="FAIL" start="2026-12-08T15:36:07.944204" elapsed="4.953457">SAP logon not completed (still on logon screen)</status>
+<status status="FAIL" start="2026-12-08T15:45:00.224477" elapsed="45.023314">SAP logon not completed after 40 s (screen ?, status '', popup '') - check SAP_CONNECTION / SAP_CLIENT / SAP_USER / SAP_PASSWORD</status>
 </test>
 <kw name="Stop Robot" type="TEARDOWN">
 <kw name="Run Keyword And Ignore Error" owner="BuiltIn">
 <kw name="Reset SAP Screen" owner="RepeatPOLibrary">
-<status status="PASS" start="2026-12-08T15:36:12.900365" elapsed="0.000098"/>
+<status status="PASS" start="2026-12-08T15:45:45.250197" elapsed="0.000102"/>
 </kw>
 <arg>Reset SAP Screen</arg>
 <doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
-<status status="PASS" start="2026-12-08T15:36:12.899938" elapsed="0.000569"/>
+<status status="PASS" start="2026-12-08T15:45:45.249720" elapsed="0.000628"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" owner="BuiltIn">
 <kw name="Write Report And Notify Buyer" owner="RepeatPOLibrary">
-<msg time="2026-12-08T15:36:13.484364" level="INFO">Repeat PO run (CHECK mode): 0 PR line(s)</msg>
-<msg time="2026-12-08T15:36:13.484799" level="INFO">Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\repeat_po_report_20261208_153613.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only</msg>
+<msg time="2026-12-08T15:45:45.920078" level="INFO">Repeat PO run (CHECK mode): 0 PR line(s)</msg>
+<msg time="2026-12-08T15:45:45.920534" level="INFO">Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (4)\repeat_po_robot\output\repeat_po_report_20261208_154545.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only</msg>
 <doc>Step 15: Excel report of every PR line + mail to the Buyer when SMTP is configured.</doc>
-<status status="PASS" start="2026-12-08T15:36:12.900895" elapsed="0.586057"/>
+<status status="PASS" start="2026-12-08T15:45:45.250762" elapsed="0.672055"/>
 </kw>
 <arg>Write Report And Notify Buyer</arg>
 <doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
-<status status="PASS" start="2026-12-08T15:36:12.900604" elapsed="0.586481"/>
+<status status="PASS" start="2026-12-08T15:45:45.250448" elapsed="0.672487"/>
 </kw>
 <kw name="Close Connections" owner="RepeatPOLibrary">
-<status status="PASS" start="2026-12-08T15:36:13.487259" elapsed="0.000218"/>
+<status status="PASS" start="2026-12-08T15:45:45.923145" elapsed="0.000215"/>
 </kw>
-<status status="PASS" start="2026-12-08T15:36:12.899674" elapsed="0.587977"/>
+<status status="PASS" start="2026-12-08T15:45:45.249422" elapsed="0.674075"/>
 </kw>
 <doc>KTFL - Repeat PO robot  (PR -&gt; PO creation)      TO-BE flowchart "Repeat PO TO-BE"
 
@@ -114,7 +114,7 @@ Run:  run_repeat_po.bat      or      robot --outputdir output tasks\repeat_po.ro
 
 Variables (optional, via CLI):
   -v INPUT_FILE:C:\path\to\buyer_input.xlsx    overrides PO_INPUT_FILE from .env</doc>
-<status status="FAIL" start="2026-12-08T15:36:07.829847" elapsed="5.657843"/>
+<status status="FAIL" start="2026-12-08T15:45:00.098660" elapsed="45.824870"/>
 </suite>
 <statistics>
 <total>
