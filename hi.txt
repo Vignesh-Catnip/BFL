@@ -1,3 +1,37 @@
 py -m robot --outputdir output tasks\repeat_po.robot
 
 python -m pip install -r requirements.txt
+
+
+Microsoft Windows [Version 10.0.20348.5139]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ckts00126>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO - Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups: 07, 33, 19
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+ME5A: PR item column 'BNFPO' is empty / not in the grid. Columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor. Show 'Item of requisition' in the ME5A layout, or send me this column list.
+------------------------------------------------------------------------------
+  > Command field: /n
+  > Press Enter
+Repeat PO run (CHECK mode): 0 PR line(s)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot\output\repeat_po_report_20261208_142510.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot\output\report.html
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (1)\repeat_po_robot>
