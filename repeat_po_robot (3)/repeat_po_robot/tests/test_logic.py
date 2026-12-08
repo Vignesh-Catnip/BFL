@@ -1,0 +1,219 @@
+"""Tests for everything that does not need SAP: input file, business rules, report."""
+import sys
+from datetime import date
+from pathlib import Path
+
+import openpyxl
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "libraries"))
+
+from repeat_po import report as rpt                                   # noqa: E402
+from repeat_po.config import Config                                   # noqa: E402
+from repeat_po.input_reader import PoLine, norm_item, read_input      # noqa: E402
+from repeat_po.rules import (PrRow, approval_required, delivery_dates, extract_po_number,   # noqa: E402
+                             format_sap_amount, group_by_vendor, group_for_po, net_price, parse_sap_number, pick_item,
+                             source_of_supply_error)
+from repeat_po.sapgui import PODataError                              # noqa: E402
+
+
+# ------------------------------------------------------------------ input file
+def _csv(tmp_path, text):
+    p = tmp_path / "in.csv"
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def test_sample_input_reads():
+    lines = read_input(ROOT / "input" / "sample_input.csv")
+    assert [(l.pr_number, l.pr_item) for l in lines] == [("1000012345", "10"), ("1000012345", "20"), ("1000012399", "10")]
+    assert lines[0].discount_pct == 5 and lines[0].price() == 100
+    assert lines[1].negotiated_rate == 92.5 and lines[1].price() == 92.5        # rate wins, no gross
+    assert lines[2].price() == 250.75
+
+
+def test_negotiated_rate_wins_over_gross(tmp_path):
+    l = read_input(_csv(tmp_path, "PR,Item,Price,Rate\n1,10,100,90\n"))[0]
+    assert l.price() == 90
+
+
+def test_header_aliases_and_comma_decimals(tmp_path):
+    l = read_input(_csv(tmp_path, "PR No;Serial No;Gross;Disc %\n1;10;1.234,50;2,5\n"))[0]
+    assert l.gross_price == 1234.5 and l.discount_pct == 2.5
+
+
+def test_excel_input_with_float_pr_numbers(tmp_path):
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["PR_NUMBER", "PR_ITEM", "GROSS_PRICE", "DISCOUNT_PCT"])
+    ws.append([1000012345.0, 10, 100, 5])
+    ws.append([None, None, None, None])                                         # blank row ignored
+    p = tmp_path / "in.xlsx"
+    wb.save(p)
+    lines = read_input(p)
+    assert len(lines) == 1 and lines[0].pr_number == "1000012345" and lines[0].row_no == 2
+
+
+@pytest.mark.parametrize("text, msg", [
+    ("PR_NUMBER,PR_ITEM,DISCOUNT_PCT\n1,10,150\n", "between 0 and 100"),
+    ("PR_NUMBER,PR_ITEM,GROSS_PRICE\n1,10,abc\n", "not a number"),
+    ("PR_NUMBER,PR_ITEM,GROSS_PRICE\n1,10,-5\n", "negative"),
+    ("PR_NUMBER,PR_ITEM\n1,\n", "both required"),
+    ("PR_NUMBER,PR_ITEM\n1,10\n1,010\n", "twice"),
+    ("FOO,BAR\n1,2\n", "PR_NUMBER and PR_ITEM"),
+    ("PR_NUMBER,PR_ITEM\n", "no data rows"),
+])
+def test_input_errors(tmp_path, text, msg):
+    with pytest.raises(PODataError, match=msg):
+        read_input(_csv(tmp_path, text))
+
+
+def test_missing_file_and_unset_path(tmp_path):
+    with pytest.raises(PODataError, match="not found"):
+        read_input(tmp_path / "nope.xlsx")
+    with pytest.raises(PODataError, match="not set"):
+        read_input("")
+
+
+def test_norm_item():
+    assert norm_item("00010") == norm_item("10") == "10"
+
+
+# ------------------------------------------------------------------ rules
+def test_delivery_dates_sequential():
+    d = delivery_dates(3, start=date(2026, 12, 3), offset_days=0, step_days=1)
+    assert d == [date(2026, 12, 3), date(2026, 12, 4), date(2026, 12, 5)]
+    d = delivery_dates(2, start=date(2026, 12, 31), offset_days=2, step_days=0)
+    assert d == [date(2027, 1, 2), date(2027, 1, 2)]
+
+
+def test_net_price_and_formatting():
+    assert net_price(100, 5) == 95.0
+    assert net_price(250.75, 2.5) == 244.48
+    assert format_sap_amount(1234.5) == "1234.50" and format_sap_amount(1234.5, ",") == "1234,50"
+    assert parse_sap_number("1,234.50") == 1234.5
+    assert parse_sap_number("1.234,50", ",") == 1234.5
+    assert parse_sap_number("12.00-") == -12.0
+    assert parse_sap_number("") == 0.0
+
+
+def test_source_of_supply():
+    assert "not found" in source_of_supply_error(None)
+    assert "Source of Supply missing" in source_of_supply_error(PrRow("1", "10"))
+    assert source_of_supply_error(PrRow("1", "10", desired_vendor="V1")) == ""
+    assert PrRow("1", "10", desired_vendor="V1", fixed_vendor="V2").vendor == "V1"     # Desired Vendor column decides
+    assert PrRow("1", "10", desired_vendor="", fixed_vendor="V2").vendor == ""          # blank Desired Vendor = no vendor
+
+
+def test_approval_threshold():
+    assert not approval_required(1_000_000, 0)            # rule off
+    assert not approval_required(500, 1000)
+    assert approval_required(1001, 1000)
+    assert not approval_required(1000, 1000)              # at the threshold = still no approval
+
+
+def test_group_by_vendor_keeps_order():
+    pairs = [(PoLine("1", "10"), PrRow("1", "10", desired_vendor="B")),
+             (PoLine("2", "10"), PrRow("2", "10", desired_vendor="A")),
+             (PoLine("3", "10"), PrRow("3", "10", desired_vendor="B"))]
+    g = group_by_vendor(pairs)
+    assert list(g) == ["B", "A"] and [l.pr_number for l, _ in g["B"]] == ["1", "3"]
+
+
+def test_extract_po_number():
+    assert extract_po_number("Standard PO created under the number 4500012345") == "4500012345"
+    assert extract_po_number("No document") == ""
+
+
+# ------------------------------------------------------------------ report
+def test_report_and_summary(tmp_path):
+    cfg = Config(output_dir=tmp_path)
+    results = [rpt.Result(2, "1", "10", "V1", rpt.CREATED, "4500000001", 95.0, "03.12.2026"),
+               rpt.Result(3, "1", "20", "", rpt.EXCEPTION, message="Source of Supply missing in PR")]
+    path = rpt.write_report(results, cfg)
+    wb = openpyxl.load_workbook(path)
+    assert wb.sheetnames == ["PO creation report", "Summary"]
+    assert wb["PO creation report"]["F2"].value == "4500000001"
+    text = rpt.summary_text(results, cfg)
+    assert "CREATED: 1" in text and "Source of Supply missing" in text
+    assert "no e-mail sent" in rpt.notify_buyer(results, path, cfg)
+
+
+def test_config_validation(tmp_path):
+    c = Config(output_dir=tmp_path, mode="create")
+    c.validate()
+    assert c.mode == "CREATE" and c.purchasing_group_list == ["07", "33", "19"]
+    with pytest.raises(ValueError):
+        Config(output_dir=tmp_path, mode="POST").validate()
+
+
+def test_pick_item():
+    one = [{"item": "00010", "matnr": "Z1", "menge": 5}]
+    assert pick_item(one, "Z9", 1) == "00010"                                   # single item: no doubt
+    many = [{"item": "00010", "matnr": "000Z1", "menge": 5}, {"item": "00020", "matnr": "Z2", "menge": 5},
+            {"item": "00030", "matnr": "Z2", "menge": 7}]
+    assert pick_item(many, "Z1", 5) == "00010"                                  # material, leading zeros ignored
+    assert pick_item(many, "Z2", 7) == "00030"                                  # same material, qty decides
+    twins = [{"item": "00010", "matnr": "Z2", "menge": 5}, {"item": "00020", "matnr": "Z2", "menge": 5}]
+    assert pick_item(twins, "Z2", 5, current_row=1) == "00020"                  # still ambiguous -> SAP's selected row
+    assert pick_item(twins, "Z2", 5, current_row=-1) == ""                      # never guesses
+    assert pick_item(many, "Z7", 5) == "" and pick_item([], "Z1", 1) == ""
+
+
+def test_group_for_po_splits_when_purchasing_groups_differ():
+    a = (PoLine("1", "10"), PrRow("1", "10", desired_vendor="V", purch_group="19"))
+    b = (PoLine("2", "10"), PrRow("2", "10", desired_vendor="V", purch_group="33"))
+    c = (PoLine("3", "10"), PrRow("3", "10", desired_vendor="W", purch_group="19"))
+    d = (PoLine("4", "10"), PrRow("4", "10", desired_vendor="V", purch_group="19"))
+    g = group_for_po([a, c, d])
+    assert list(g) == ["V", "W"] and len(g["V"]) == 2              # same group -> one PO per vendor
+    g = group_for_po([a, b, c])
+    assert list(g) == ["V|19", "V|33", "W"]                        # vendor V has two groups -> two POs
+
+
+def test_doc_type_text_match_ignores_spaces_and_hyphens():
+    import re
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", str(t).lower())
+    assert norm("Subcontract PO - Local") == norm("Subcontract PO-Local")
+    assert norm("Subcontract PO - Local") != norm("Subcontract PO(STK)")
+
+
+def test_resolve_items_takes_all_items_of_pr_and_skips_vendorless_lines():
+    from repeat_po.po_screen import Me5a
+    opened = []
+
+    class StubMe5a(Me5a):
+        def _open_and_read(self, r):
+            opened.append(r.pr_number)
+            items = {"1": [{"item": "00010", "matnr": "Z1", "menge": 5.0}, {"item": "00020", "matnr": "Z2", "menge": 7.0}],
+                     "3": [{"item": "00010", "matnr": "Z5", "menge": 1.0}, {"item": "00020", "matnr": "Z6", "menge": 1.0}]}
+            return items[r.pr_number], -1
+
+    rows = [PrRow("1", "", desired_vendor="2158", purch_group="19", material="Z1", quantity=5, grid_row=0),
+            PrRow("1", "", desired_vendor="2158", purch_group="19", material="Z2", quantity=7, grid_row=1),
+            PrRow("2", "", desired_vendor="", purch_group="19", grid_row=2),                    # no vendor: untouched
+            PrRow("3", "", desired_vendor="9", purch_group="19", material="Z6", quantity=1, grid_row=3),
+            PrRow("3", "", desired_vendor="", purch_group="19", material="Z5", quantity=1, grid_row=4)]
+    out = StubMe5a(None, Config(), lambda m: None).resolve_items(rows)
+    assert [(r.pr_number, r.pr_item) for r in out] == [("1", "00010"), ("1", "00020"), ("2", ""), ("3", "00020"), ("3", "")]
+    assert opened == ["1", "3"]                                   # PR 1 opened ONCE for both items; PR 2 never opened
+    assert out[0].vendor == "2158" and out[1].material == "Z2"
+
+
+def test_purch_group_message_is_ignored_early_but_other_errors_raise():
+    import pytest
+    from repeat_po.po_screen import EARLY_OK, handle_messages
+    from repeat_po.sapgui import SapError
+
+    class S:
+        def __init__(self, st): self.st = st
+        def popup_open(self): return False
+        def status(self): return self.st
+    notes = []
+    handle_messages(S(("E", "Enter Purch. Group")), "vendor", notes.append, ignore=EARLY_OK)
+    assert "ignored" in notes[0]
+    with pytest.raises(SapError):
+        handle_messages(S(("E", "Enter Purch. Group")), "vendor", notes.append)           # not ignored by default
+    with pytest.raises(SapError, match="Vendor blocked"):
+        handle_messages(S(("E", "Vendor blocked")), "vendor", notes.append, ignore=EARLY_OK)

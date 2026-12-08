@@ -1,33 +1,72 @@
-py -m robot --outputdir output tasks\repeat_po.robot
+Microsoft Windows [Version 10.0.20348.5139]
+(c) Microsoft Corporation. All rights reserved.
 
-python -m pip install -r requirements.txt
+C:\Users\ckts00126>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot
 
-SAP_CONNECTION=BFL PRD
-SAP_CLIENT=
-SAP_USER=krp28689
-SAP_PASSWORD=Lords@2026
-SAP_LANGUAGE=EN
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (ME53N/SAPLMEGUI/14)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups: 07, 33, 19
+  > Double-click grid row 0, column BANFN
+  > Press Back (F3)
+  > Double-click grid row 1, column BANFN
+  > Press Back (F3)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+Back to the ME5A list failed (screen ME53N/SAPLMEGUI/14)
+------------------------------------------------------------------------------
+  > Command field: /n
+  > Press Enter
+Repeat PO run (CHECK mode): 0 PR line(s)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\repeat_po_report_20261208_153501.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\report.html
 
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+SAP logon not completed (still on logon screen)
+------------------------------------------------------------------------------
+Repeat PO run (CHECK mode): 0 PR line(s)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\repeat_po_report_20261208_153549.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\report.html
 
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+SAP logon not completed (still on logon screen)
+------------------------------------------------------------------------------
+Repeat PO run (CHECK mode): 0 PR line(s)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\repeat_po_report_20261208_153613.xlsx | no e-mail sent (PO_SMTP_HOST / PO_MAIL_TO not set) - report file only
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot\output\report.html
 
-If Not IsObject(application) Then
-   Set SapGuiAuto  = GetObject("SAPGUI")
-   Set application = SapGuiAuto.GetScriptingEngine
-End If
-If Not IsObject(connection) Then
-   Set connection = application.Children(0)
-End If
-If Not IsObject(session) Then
-   Set session    = connection.Children(0)
-End If
-If IsObject(WScript) Then
-   WScript.ConnectObject session,     "on"
-   WScript.ConnectObject application, "on"
-End If
-session.findById("wnd[0]").maximize
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").setCurrentCell 0,"BANFN"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").clearSelection
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").selectedRows = "0"
-session.findById("wnd[0]/usr/cntlGRID1/shellcont/shell").doubleClickCurrentCell
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB1:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEVIEWS:2000/txtDYN_2000-LABEL").setFocus
-session.findById("wnd[0]/usr/subSUB0:SAPLMEGUI:0019/subSUB1:SAPLMEVIEWS:1100/subSUB2:SAPLMEVIEWS:1200/subSUB1:SAPLMEVIEWS:2000/txtDYN_2000-LABEL").caretPosition = 2
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (3)\repeat_po_robot>
