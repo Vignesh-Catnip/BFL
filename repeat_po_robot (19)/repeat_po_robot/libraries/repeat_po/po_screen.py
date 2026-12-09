@@ -842,37 +842,57 @@ class Me21n:
                 return ch
         return None
 
+    @staticmethod
+    def _tax_value(cell) -> str:
+        """Tax code really entered in the cell: SAP codes are 1-2 characters ('9A'); a longer text such as the
+        column title 'Tax code' is a label, not a value."""
+        t = str(getattr(cell, "Text", "") or "").strip()
+        return t if 0 < len(t) <= 2 else ""
+
+    def _tax_detail_cell(self, row: int):
+        """Tax code field of the item detail (item selected, Invoice tab)."""
+        s = self.s
+        self._select_item(row)
+        cell = self._find_suffix("MWSKZ")
+        if cell is None:
+            tab = find_by_text(s, "wnd[0]/usr", "GuiTab", "Invoice")
+            if tab is not None:
+                tab.Select()
+                s.wait_ready()
+                cell = self._find_suffix("MWSKZ")
+        return cell
+
     def fill_tax_codes(self, count: int, code: str) -> int:
-        """Tax code (MWSKZ) of every item that has none: item grid column, else the item detail (Invoice tab).
-        Returns how many items were filled."""
+        """Tax code (MWSKZ) of every item that has none: item grid column when it takes input, else the item
+        detail (Invoice tab). Returns how many items were filled."""
         s, filled = self.s, 0
         for row in range(count):
             cell = None
             try:
                 _, cell = self._row_cell(row, "MEPO1211-MWSKZ")
+                if not getattr(cell, "Changeable", True):
+                    s.say(f"  [ME21N] item {row + 1}: grid tax cell not editable - using the item detail")
+                    cell = None
             except SapError:
                 pass
-            if cell is None:
-                self._select_item(row)
-                cell = self._find_suffix("MWSKZ")
-                if cell is None:
-                    tab = find_by_text(s, "wnd[0]/usr", "GuiTab", "Invoice")
-                    if tab is not None:
-                        tab.Select()
-                        s.wait_ready()
-                        cell = self._find_suffix("MWSKZ")
-            if cell is None:
-                raise SapError(f"Tax code field (MWSKZ) of item {row + 1} not found (item grid and item detail)")
-            if str(cell.Text or "").strip():
+            if cell is not None and self._tax_value(cell):
                 s.say(f"  [ME21N] item {row + 1}: tax code '{cell.Text}' already set - kept")
                 continue
-            if not getattr(cell, "Changeable", True):
-                raise SapError(f"Tax code of item {row + 1} is read-only")
+            if cell is None:
+                cell = self._tax_detail_cell(row)
+                if cell is None:
+                    raise SapError(f"Tax code field (MWSKZ) of item {row + 1} not found (item grid and item detail)")
+                if self._tax_value(cell):
+                    s.say(f"  [ME21N] item {row + 1}: tax code '{cell.Text}' already set - kept")
+                    continue
+                if not getattr(cell, "Changeable", True):
+                    raise SapError(f"Tax code of item {row + 1} is read-only")
             s._show(cell, f"Item {row + 1}: tax code {code}")
             cell.Text = code
             s.enter()
             handle_messages(s, "tax code", self.note, ignore=PRICE_OK)
             filled += 1
+            s.say(f"  [ME21N] item {row + 1}: tax code now '{cell.Text}'")
         return filled
 
     def check(self) -> str:
