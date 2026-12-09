@@ -1,5 +1,19 @@
+Microsoft Windows [Version 10.0.20348.5139]
+(c) Microsoft Corporation. All rights reserved.
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (21)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
+C:\Users\ckts00126>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (22)\repeat_po_robot
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (22)\repeat_po_robot>>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
+'-m' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (22)\repeat_po_robot>>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
+'-m' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (22)\repeat_po_robot>>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robo
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (22)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
 ==============================================================================
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
 ==============================================================================
@@ -63,10 +77,10 @@ Repeat PO run (CREATE mode): 2 PR line(s)
 Needs the Buyer's attention:
   PR 2001240439/1 [VALIDATION_ERROR] Net price of item 2 (PR 2001240439/2) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
   PR 2001240439/2 [VALIDATION_ERROR] Net price of item 2 (PR 2001240439/2) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_202619.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: Mahesh Dhole (group 75): 2 line(s), 2 need attention
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_203435.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: Mahesh Dhole (group 75): 2 line(s), 2 need attention
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
 1 task, 0 passed, 1 failed
 ==============================================================================
 Output:  NONE
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (21)\repeat_po_robot>
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (22)\repeat_po_robot>

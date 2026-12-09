@@ -739,9 +739,28 @@ class Me21n:
         return True
 
     def _select_item(self, row: int) -> None:
+        """Make item `row` the ONLY selected row and put the cursor in it: the item detail (Conditions / Invoice tab)
+        shows the first selected row, so a row left selected from the previous item would get the price again."""
         try:
-            table, _ = self._row_cell(row, self.cfg.col_pr)
+            table, cell = self._row_cell(row, self.cfg.col_pr)
+            try:
+                total = int(table.RowCount)
+            except Exception:
+                total = max(row + 1, int(table.VisibleRowCount))
+            for i in range(total):
+                if i == row:
+                    continue
+                try:
+                    r = table.GetAbsoluteRow(i)
+                    if r.Selected:
+                        r.Selected = False
+                except Exception:
+                    pass
             table.GetAbsoluteRow(row).Selected = True
+            try:
+                cell.SetFocus()
+            except Exception:
+                pass
             self.s.wait_ready()
         except Exception as exc:
             if row > 0:                                        # never put the price on the wrong item
