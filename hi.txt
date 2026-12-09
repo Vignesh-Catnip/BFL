@@ -1,2 +1,224 @@
-cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (11)\repeat_po_robot
-py -m robot --outputdir output tasks\repeat_po.robot
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (11)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups: 07, 33, 19
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+ME5A: 52 line(s), 13 without vendor code (ignored) -> 37 PR(s) to process
+..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 0, column BANFN
+  > Press Back (F3)
+PR 2001239754 display: [('1', '1376')] (item, desired vendor); list says vendor 1376
+PR 2001239754: 1 item(s) -> 1 PO(s): {1376: ['1']}
+ME21N runs in a second SAP window
+=== PO for vendor 1376: 1 item(s) ['2001239754/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 1376
+  > Purchasing organisation = BFLH
+  > Press Enter
+  > Item 1: PR 2001239754
+  [ME21N] table row 1: PR cell '2001239754', item cell '1'
+  > Press Enter
+[ WARN ] Purchasing org / group check skipped: ME21N header field MEPO1222-EKORG not found (header tabs seen: none; screen ME21N/SAPLMEGUI/14)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B...   > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+first try failed (SAP: [price] SAP error: Statistical delivery date in the past) -> retrying once
+  > Command field: /n
+  > Press Enter
+=== RETRY 1/1 ===
+=== PO for vendor 1376: 1 item(s) ['2001239754/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 1376
+  > Purchasing organisation = BFLH
+  > Press Enter
+  > Item 1: PR 2001239754
+  [ME21N] table row 1: PR cell '2001239754', item cell '1'
+  > Press Enter
+[ WARN ] Purchasing org / group check skipped: ME21N header field MEPO1222-EKORG not found (header tabs seen: none; screen ME21N/SAPLMEGUI/14)
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+[ WARN ] FAILED - [price] SAP error: Statistical delivery date in the past [failed again after 1 retry]
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 1, column BANFN
+  > Press Back (F3)
+PR 2001239759 display: [('1', '3179')] (item, desired vendor); list says vendor 3179
+PR 2001239759: 1 item(s) -> 1 PO(s): {3179: ['1']}
+=== PO for vendor 3179: 1 item(s) ['2001239759/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+Second signal will force exit.
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+Execution terminated by signal
+------------------------------------------------------------------------------
+  > Command field: /n
+Execution forcefully stopped.
+[ ERROR ] Execution stopped by user.
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (11)\repeat_po_robot>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (11)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 07,33,19 | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of purchasing groups 07,33,19 from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups: 07, 33, 19
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+ME5A: 52 line(s), 13 without vendor code (ignored) -> 37 PR(s) to process
+..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 0, column BANFN
+  > Press Back (F3)
+PR 2001239754 display: [('1', '1376')] (item, desired vendor); list says vendor 1376
+PR 2001239754: 1 item(s) -> 1 PO(s): {1376: ['1']}
+ME21N runs in a second SAP window
+=== PO for vendor 1376: 1 item(s) ['2001239754/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 1376
+  > Purchasing organisation = BFLH
+  > Press Enter
+  > Item 1: PR 2001239754
+  [ME21N] table row 1: PR cell '2001239754', item cell '1'
+  > Press Enter
+[ WARN ] Purchasing org / group check skipped: ME21N header field MEPO1222-EKORG not found (header tabs seen: none; screen ME21N/SAPLMEGUI/14)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B...   > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+first try failed (SAP: [price] SAP error: Statistical delivery date in the past) -> retrying once
+  > Command field: /n
+  > Press Enter
+=== RETRY 1/1 ===
+=== PO for vendor 1376: 1 item(s) ['2001239754/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 1376
+  > Purchasing organisation = BFLH
+  > Press Enter
+  > Item 1: PR 2001239754
+  [ME21N] table row 1: PR cell '2001239754', item cell '1'
+  > Press Enter
+[ WARN ] Purchasing org / group check skipped: ME21N header field MEPO1222-EKORG not found (header tabs seen: none; screen ME21N/SAPLMEGUI/14)
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+[ WARN ] FAILED - [price] SAP error: Statistical delivery date in the past [failed again after 1 retry]
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 1, column BANFN
+  > Press Back (F3)
+PR 2001239759 display: [('1', '3179')] (item, desired vendor); list says vendor 3179
+PR 2001239759: 1 item(s) -> 1 PO(s): {3179: ['1']}
+=== PO for vendor 3179: 1 item(s) ['2001239759/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+Second signal will force exit.
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+Execution terminated by signal
+------------------------------------------------------------------------------
+  > Command field: /n
+Execution forcefully stopped.
+[ ERROR ] Execution stopped by user.
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (11)\repeat_po_robot>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
