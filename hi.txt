@@ -1,9 +1,12 @@
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
 ==============================================================================
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
 ==============================================================================
-Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+[ WARN ] PO_MODE=CREATE - purchase orders WILL be saved in SAP
 Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
 .SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
 .  > Command field: /nME5A
@@ -44,49 +47,33 @@ ME21N runs in a second SAP window
   > Press Enter
   > Press toolbar 'Check'
 PO check OK - No messages issued during check
+  > Press Save (Ctrl+S)
+PO 4601611934 created: Subcontract PO-Local created under the number 4601611934
+PO_MAX_POS=1 reached (1 PO saved) - run ends here, the rest is not touched
+PO_MAX_POS=1 reached (1 PO saved) - run ends here, the rest is not touched
+.  > Command field: /n
+  > Press Enter
+  > Command field: /nME9F
+  > Press Enter
+  > Press Execute (F8)
+[ WARN ] ME9F failed: ME9F 'Output Messages' button not found - POs ['4601611934'] exist, process the output manually in ME9F
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... ME9F failed: ME9F 'Output Messages' button not found
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | PASS |
+------------------------------------------------------------------------------
   > Command field: /n
   > Press Enter
-  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-  > Double-click grid row 3, column BANFN
-  > Press Back (F3)
-PR 2001239916 display: [('1', '10208')] (item, desired vendor) -> using only vendor 10208
-PR 2001239916: 1 item(s) -> 1 PO(s): {10208: ['1']}
-=== PO for vendor 10208: 1 item(s) ['2001239916/1'] ===
   > Command field: /n
   > Press Enter
-  > Command field: /nME21N
-  > Press Enter
-  > Document type: Subcontract PO-Local
-  > Type MEPO_TOPLINE-SUPERFIELD = 10208
-  > Purchasing organisation = BFLH
-  > Press Enter
-  [org data] SAP message (ignored for now): Enter Purch. Group
-  > Item 1: PR 2001239916
-  [ME21N] table row 1: PR cell '2001239916', item cell '1'
-  > Press Enter
-  [PR item 2001239916/1] SAP message (ignored for now): Net price must be greater than 0
-  > Item 1: price (condition KBETR) 100.00
-  > Press Enter
-  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
-  > Press Enter (popup)
-  [price] SAP message (ignored for now): Statistical delivery date in the past
-  > Item 1: delivery date 11.01.2027
-  > Press Enter
-  > Press Enter
-  > Press toolbar 'Check'
-PO check OK - No messages issued during check
+Repeat PO run (CREATE mode): 1 PR line(s)
+  CREATED: 1
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot\output\repeat_po_report_20261209_141528.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: B S PATIL (group 64): 1 line(s), 0 need attention
   > Command field: /n
   > Press Enter
-  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-  > Double-click grid row 4, column BANFN
-  > Press Back (F3)
-PR 2001240087 display: [('1', '11650')] (item, desired vendor) -> using only vendor 11650
-PR 2001240087: 1 item(s) -> 1 PO(s): {11650: ['1']}
-=== PO for vendor 11650: 1 item(s) ['2001240087/1'] ===
-  > Command field: /n
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... Second signal will force exit.
-  > Command field: /nME21N
-Execution forcefully stopped.
-[ ERROR ] Execution stopped by user.
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | PASS |
+1 task, 1 passed, 0 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot\output\report.html
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)\repeat_po_robot>
