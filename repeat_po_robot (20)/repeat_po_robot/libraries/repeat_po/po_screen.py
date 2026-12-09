@@ -849,18 +849,38 @@ class Me21n:
         t = str(getattr(cell, "Text", "") or "").strip()
         return t if 0 < len(t) <= 2 else ""
 
+    def _tax_candidates(self) -> list:
+        """Every control named *-MWSKZ on the screen, logged so a wrong match is visible in the console."""
+        root = self.s.find("wnd[0]/usr", required=False)
+        found = []
+        for ch in (_walk(root) if root is not None else []):
+            try:
+                if str(getattr(ch, "Name", "")).upper().endswith("-MWSKZ"):
+                    found.append(ch)
+            except Exception:
+                continue
+        for ch in found:
+            try:
+                self.s.say(f"  [ME21N] tax field candidate: type={getattr(ch, 'Type', '?')} name={ch.Name} "
+                           f"text='{getattr(ch, 'Text', '')}' changeable={getattr(ch, 'Changeable', '?')} id={getattr(ch, 'Id', '?')}")
+            except Exception:
+                pass
+        return found
+
     def _tax_detail_cell(self, row: int):
-        """Tax code field of the item detail (item selected, Invoice tab)."""
+        """Editable tax code field of the item detail (item selected, Invoice tab)."""
         s = self.s
         self._select_item(row)
-        cell = self._find_suffix("MWSKZ")
-        if cell is None:
-            tab = find_by_text(s, "wnd[0]/usr", "GuiTab", "Invoice")
-            if tab is not None:
-                tab.Select()
-                s.wait_ready()
-                cell = self._find_suffix("MWSKZ")
-        return cell
+        tab = find_by_text(s, "wnd[0]/usr", "GuiTab", "Invoice")
+        if tab is not None:
+            tab.Select()
+            s.wait_ready()
+        found = self._tax_candidates()
+        inputs = [c for c in found if getattr(c, "Type", "") in ("GuiCTextField", "GuiTextField")]
+        for c in inputs + [c for c in found if c not in inputs]:
+            if getattr(c, "Changeable", False):
+                return c
+        return found[0] if found else None
 
     def fill_tax_codes(self, count: int, code: str) -> int:
         """Tax code (MWSKZ) of every item that has none: item grid column when it takes input, else the item
@@ -873,8 +893,8 @@ class Me21n:
                 if not getattr(cell, "Changeable", True):
                     s.say(f"  [ME21N] item {row + 1}: grid tax cell not editable - using the item detail")
                     cell = None
-            except SapError:
-                pass
+            except SapError as exc:
+                s.say(f"  [ME21N] item {row + 1}: no tax code column in the item grid ({str(exc)[:160]})")
             if cell is not None and self._tax_value(cell):
                 s.say(f"  [ME21N] item {row + 1}: tax code '{cell.Text}' already set - kept")
                 continue
@@ -885,10 +905,12 @@ class Me21n:
                 if self._tax_value(cell):
                     s.say(f"  [ME21N] item {row + 1}: tax code '{cell.Text}' already set - kept")
                     continue
-                if not getattr(cell, "Changeable", True):
-                    raise SapError(f"Tax code of item {row + 1} is read-only")
             s._show(cell, f"Item {row + 1}: tax code {code}")
-            cell.Text = code
+            try:
+                cell.Text = code
+            except Exception as exc:
+                raise SapError(f"Tax code of item {row + 1} could not be typed (type={getattr(cell, 'Type', '?')}, "
+                               f"changeable={getattr(cell, 'Changeable', '?')}): {str(exc)[:120]}")
             s.enter()
             handle_messages(s, "tax code", self.note, ignore=PRICE_OK)
             filled += 1
