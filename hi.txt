@@ -1,5 +1,5 @@
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (19)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (20)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
 ==============================================================================
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
 ==============================================================================
@@ -14,58 +14,63 @@ Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input f
   > Purchasing groups 9-37 from the clipboard
   > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
   [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-ME5A: 52 line(s), 18 without vendor code (ignored) -> 28 PR / vendor line(s) to process
+ME5A: 52 line(s), 16 without vendor code (ignored) -> 30 PR / vendor line(s) to process
 ..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-  > Double-click grid row 5, column BANFN
+  > Double-click grid row 0, column BANFN
   > Press Back (F3)
-PR 2001240355 display: [('1', '11567')] (item, desired vendor) -> using only vendor 11567
-PR 2001240355: 1 item(s) -> 1 PO(s): {11567: ['1']}
+PR 2001239847 display: [('1', '4947')] (item, desired vendor) -> using only vendor 4947
+PR 2001239847: 1 item(s) -> 1 PO(s): {4947: ['1']}
 ME21N runs in a second SAP window
-=== PO for vendor 11567: 1 item(s) ['2001240355/1'] ===
+=== PO for vendor 4947: 1 item(s) ['2001239847/1'] ===
   > Command field: /n
   > Press Enter
   > Command field: /nME21N
   > Press Enter
   > Document type: Subcontract PO-Local
-  > Type MEPO_TOPLINE-SUPERFIELD = 11567
+  > Type MEPO_TOPLINE-SUPERFIELD = 4947
   > Purchasing organisation = BFLH
   > Press Enter
   [org data] SAP message (ignored for now): Enter Purch. Group
-  > Item 1: PR 2001240355
-  [ME21N] table row 1: PR cell '2001240355', item cell '1'
+  > Item 1: PR 2001239847
+  [ME21N] table row 1: PR cell '2001239847', item cell '1'
   > Press Enter
-  [PR item 2001240355/1] SAP message (ignored for now): Net price must be greater than 0
+  [PR item 2001239847/1] SAP message (ignored for now): Net price must be greater than 0
   > Item 1: price (condition KBETR) 100.00
   > Press Enter
-  [price] popup: Messages | Typ | Message text | LTxt | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
   > Press Enter (popup)
-  [price] SAP message (ignored for now): Enter Tax code
-  > Item 1: delivery date 15.02.2027
+  [price] SAP message (ignored for now): Statistical delivery date in the past
+  > Item 1: delivery date 04.01.2027
   > Press Enter
-  [delivery dates] SAP message (ignored for now): Enter Tax code
+  > Press Enter
   > Press toolbar 'Check'
-  > Press Enter (popup)
-SAP asks for a tax code -> vendor 11567: 9A (inside Maharashtra by GSTIN 27AADCU1605K1ZD)
-first try failed (SAP: Tax code of item 1 is read-only) -> no retry
-[ WARN ] FAILED - Tax code of item 1 is read-only
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [FAILED] Tax code of item 1 is read-only
-[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [FAILED] Tax code of item 1 is read-only
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
-Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.
+PO check OK - No messages issued during check
+  > Press Save (Ctrl+S)
+PO 4601612139 created: Subcontract PO-Local created under the number 4601612139
+PO_MAX_POS=1 reached (1 PO saved) - run ends here, the rest is not touched
+PO_MAX_POS=1 reached (1 PO saved) - run ends here, the rest is not touched
+.  > Command field: /n
+  > Press Enter
+  > Command field: /nME9F
+  > Press Enter
+  > Press Execute (F8)
+[ WARN ] ME9F failed: ME9F 'Output Messages' button not found - POs ['4601612139'] exist, process the output manually in ME9F
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... ME9F failed: ME9F 'Output Messages' button not found
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | PASS |
 ------------------------------------------------------------------------------
+  > Command field: /n
+  > Press Enter
+  > Command field: /n
+  > Press Enter
 Repeat PO run (CREATE mode): 1 PR line(s)
-  FAILED: 1
-
-Needs the Buyer's attention:
-  PR 2001240355/1 [FAILED] Tax code of item 1 is read-only
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_173623.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention
-Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
-1 task, 0 passed, 1 failed
+  CREATED: 1
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_201351.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: V R SHETPHALKAR (group 66): 1 line(s), 0 need attention
+  > Command field: /n
+  > Press Enter
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | PASS |
+1 task, 1 passed, 0 failed
 ==============================================================================
 Output:  NONE
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (19)\repeat_po_robot>
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (19)\repeat_po_robot>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (20)\repeat_po_robot
 
 C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (20)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
 ==============================================================================
@@ -82,9 +87,9 @@ Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input f
   > Purchasing groups 9-37 from the clipboard
   > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
   [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-ME5A: 52 line(s), 18 without vendor code (ignored) -> 28 PR / vendor line(s) to process
+ME5A: 52 line(s), 16 without vendor code (ignored) -> 30 PR / vendor line(s) to process
 ..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-  > Double-click grid row 5, column BANFN
+  > Double-click grid row 4, column BANFN
   > Press Back (F3)
 PR 2001240355 display: [('1', '11567')] (item, desired vendor) -> using only vendor 11567
 PR 2001240355: 1 item(s) -> 1 PO(s): {11567: ['1']}
@@ -131,7 +136,7 @@ Repeat PO run (CREATE mode): 1 PR line(s)
 
 Needs the Buyer's attention:
   PR 2001240355/1 [FAILED] Step 'check po': SAP rejected a call ((-2147417851, 'The server threw an exception.', None, None)). Last actions: [price] popup: Messages | Typ | Message text | LTxt | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | [price] ignored for now: Enter Tax code | Item 1: SAP delivery date '15.01.2027' | [delivery dates] ignored for now: Enter Tax code
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_174204.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_201501.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
 1 task, 0 passed, 1 failed
 ==============================================================================
