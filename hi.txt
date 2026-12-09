@@ -1,5 +1,7 @@
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (18)\repeat_po_robot
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (18)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
 ==============================================================================
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
 ==============================================================================
@@ -14,7 +16,7 @@ Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input f
   > Purchasing groups 9-37 from the clipboard
   > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
   [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
-ME5A: 52 line(s), 16 without vendor code (ignored) -> 30 PR / vendor line(s) to process
+ME5A: 52 line(s), 18 without vendor code (ignored) -> 28 PR / vendor line(s) to process
 ..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
   > Double-click grid row 5, column BANFN
   > Press Back (F3)
@@ -46,28 +48,24 @@ ME21N runs in a second SAP window
   > Press toolbar 'Check'
   > Press Enter (popup)
 SAP asks for a tax code -> vendor 11567: 9A (inside Maharashtra by GSTIN 27AADCU1605K1ZD)
-  [ME21N] item 1: tax code 'Tax code' already set - kept
-tax code 9A entered for 0 item(s), PO check again
-  > Press toolbar 'Check'
-  > Press Enter (popup)
-first try failed (DATA: PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<) -> no retry
-[ WARN ] VALIDATION_ERROR - PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [VALIDATION_ERROR] PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
-[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [VALIDATION_ERROR] PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+first try failed (SAP: Tax code of item 1 is read-only) -> no retry
+[ WARN ] FAILED - Tax code of item 1 is read-only
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [FAILED] Tax code of item 1 is read-only
+[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [FAILED] Tax code of item 1 is read-only
 Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
 Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.
 ------------------------------------------------------------------------------
 Repeat PO run (CREATE mode): 1 PR line(s)
-  VALIDATION_ERROR: 1
+  FAILED: 1
 
 Needs the Buyer's attention:
-  PR 2001240355/1 [VALIDATION_ERROR] PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_171928.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention
+  PR 2001240355/1 [FAILED] Tax code of item 1 is read-only
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_172422.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
 1 task, 0 passed, 1 failed
 ==============================================================================
-Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot\output\output.xml
-Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot\output\log.html
-Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot\output\report.html
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (18)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (18)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (18)\repeat_po_robot\output\report.html
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot>
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (18)\repeat_po_robot>
