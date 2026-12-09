@@ -1,9 +1,3 @@
-Microsoft Windows [Version 10.0.20348.5139]
-(c) Microsoft Corporation. All rights reserved.
-
-C:\Users\ckts00126>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (25)\repeat_po_robot
-
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (25)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
 ==============================================================================
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
 ==============================================================================
@@ -54,15 +48,21 @@ ME21N runs in a second SAP window
   > Item 1: price (condition KBETR, line 1) 100.00
   > Press Enter
   [ME21N] item 1: net price in the grid now 0.00
+  [ME21N] item 1: the Conditions tab holds 100.00 (grid net price follows after the tax code)
+  [ME21N] item 2: price cell MEPO1211-NETPR is read-only
   > Press Enter
-  [ME21N] item 1 (select way 2): conditions [(0, 'P001', '100.00'), (1, '', '100.00'), (2, 'NAVS', '0.00'), (3, '', '100.00'), (4, '', '100.00'), (5, 'JEXS', '36.00')]
-  > Item 1: price (condition KBETR, line 1) 100.00
+  [ME21N] item 2 (select way 1): conditions [(0, 'P001', '100.00'), (1, '', '100.00'), (2, 'NAVS', '0.00'), (3, '', '100.00'), (4, '', '100.00'), (5, 'JEXS', '36.00')]
+  [ME21N] item 2: detail fields {} -> 0 equal / 0 different to the grid row
+  > Item 2: price (condition KBETR, line 1) 100.00
   > Press Enter
-  [ME21N] item 1: net price in the grid now 0.00
-first try failed (SAP: Item 1: the item detail pane could not be switched to this item (3 ways tried) - see the 'select way' lines above) -> no retry
-[ WARN ] FAILED - Item 1: the item detail pane could not be switched to this item (3 ways tried) - see the 'select way' lines above
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240518 [FAILED] Item 1: the item detail pane could not be switched to this item (3 ways tried) - see the 'select way' lines above
-[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240518 [FAILED] Item 1: the item detail pane could not be switched to this item (3 ways tried) - see the 'select way' lines above
+  [ME21N] item 2: net price in the grid now 100.00
+  > Item 1: delivery date 11.01.2027
+  > Item 2: delivery date 11.01.2027
+  > Press Enter
+first try failed (SAP: [delivery dates] SAP error: Net price must be greater than 0) -> no retry
+[ WARN ] FAILED - [delivery dates] SAP error: Net price must be greater than 0
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240518 [FAILED] [delivery dates] SAP error: Net price must be greater than 0
+[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240518 [FAILED] [delivery dates] SAP error: Net price must be greater than 0
 Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
 Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.
 ------------------------------------------------------------------------------
@@ -70,12 +70,14 @@ Repeat PO run (CREATE mode): 2 PR line(s)
   FAILED: 2
 
 Needs the Buyer's attention:
-  PR 2001240518/1 [FAILED] Item 1: the item detail pane could not be switched to this item (3 ways tried) - see the 'select way' lines above
-  PR 2001240518/2 [FAILED] Item 1: the item detail pane could not be switched to this item (3 ways tried) - see the 'select way' lines above
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_224338.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: Amol Chavan (group 100): 2 line(s), 2 need attention
+  PR 2001240518/1 [FAILED] [delivery dates] SAP error: Net price must be greater than 0
+  PR 2001240518/2 [FAILED] [delivery dates] SAP error: Net price must be greater than 0
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_225132.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: Amol Chavan (group 100): 2 line(s), 2 need attention
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
 1 task, 0 passed, 1 failed
 ==============================================================================
 Output:  NONE
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (25)\repeat_po_robot>
+Finished (exit code 1). The Excel report is in the output folder (PO_OUTPUT_DIR in .env).
+Press any key to continue . . .
+Terminate batch job (Y/N)?
