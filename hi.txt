@@ -1,2 +1,67 @@
-cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot
-py -m robot --outputdir output tasks\repeat_po.robot
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups 9-37 from the clipboard
+  > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+ME5A: 52 line(s), 24 without vendor code (ignored) -> 22 PR(s) to process
+..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 0, column BANFN
+  > Press Back (F3)
+PR 2001238049 display: [('1', '3339'), ('2', '10158'), ('3', '2058'), ('4', '3339')] (item, desired vendor); list says vendor 10158
+PR 2001238049: 4 item(s) -> 3 PO(s): {3339: ['1', '4'], 10158: ['2'], 2058: ['3']}
+ME21N runs in a second SAP window
+=== PO for vendor 3339: 2 item(s) ['2001238049/1', '2001238049/4'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 3339
+  > Purchasing organisation = BFLH
+  > Press Enter
+  > Item 1: PR 2001238049
+  [ME21N] table row 1: PR cell '2001238049', item cell '1'
+  > Press Enter
+  > Item 2: PR 2001238049
+  [ME21N] table row 2: PR cell '2001238049', item cell '4'
+  > Press Enter
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  > Item 2: price (condition KBETR) 100.00
+  > Press Enter
+  > Press Enter (popup)
+  > Item 1: delivery date 11.01.2027
+  > Item 2: delivery date 11.01.2027
+  > Press Enter
+first try failed (DATA: Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)) -> no retry
+[ WARN ] VALIDATION_ERROR - Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001238049 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001238049 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.
+------------------------------------------------------------------------------
+Repeat PO run (CHECK mode): 2 PR line(s)
+  VALIDATION_ERROR: 2
+
+Needs the Buyer's attention:
+  PR 2001238049/1 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+  PR 2001238049/4 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\repeat_po_report_20261209_125136.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: B S PATIL (group 64): 2 line(s), 2 need attention
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\report.html
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot>
