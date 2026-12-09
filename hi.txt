@@ -1,2 +1,73 @@
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (16)
 
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+[ WARN ] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups 9-37 from the clipboard
+  > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+ME5A: 52 line(s), 16 without vendor code (ignored) -> 30 PR / vendor line(s) to process
+..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 5, column BANFN
+  > Press Back (F3)
+PR 2001240355 display: [('1', '11567')] (item, desired vendor) -> using only vendor 11567
+PR 2001240355: 1 item(s) -> 1 PO(s): {11567: ['1']}
+ME21N runs in a second SAP window
+=== PO for vendor 11567: 1 item(s) ['2001240355/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 11567
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001240355
+  [ME21N] table row 1: PR cell '2001240355', item cell '1'
+  > Press Enter
+  [PR item 2001240355/1] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+  > Press Enter (popup)
+  [price] SAP message (ignored for now): Enter Tax code
+  > Item 1: delivery date 15.02.2027
+  > Press Enter
+  [delivery dates] SAP message (ignored for now): Enter Tax code
+  > Press toolbar 'Check'
+  > Press Enter (popup)
+SAP asks for a tax code -> vendor 11567: 9A (inside Maharashtra by GSTIN 27AADCU1605K1ZD)
+  [ME21N] item 1: tax code 'Tax code' already set - kept
+tax code 9A entered for 0 item(s), PO check again
+  > Press toolbar 'Check'
+  > Press Enter (popup)
+first try failed (DATA: PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<) -> no retry
+[ WARN ] VALIDATION_ERROR - PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [VALIDATION_ERROR] PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001240355 [VALIDATION_ERROR] PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.
+------------------------------------------------------------------------------
+Repeat PO run (CREATE mode): 1 PR line(s)
+  VALIDATION_ERROR: 1
+
+Needs the Buyer's attention:
+  PR 2001240355/1 [VALIDATION_ERROR] PO check failed: Messages | Typ | Message text | LTxt | Purchase order still contains faulty items | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261209_171928.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot\output\report.html
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (17)\repeat_po_robot>
