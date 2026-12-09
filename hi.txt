@@ -34,34 +34,279 @@ ME21N runs in a second SAP window
   > Press Enter
   > Item 2: PR 2001238049
   [ME21N] table row 2: PR cell '2001238049', item cell '4'
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot>
+  > Item 1: price (condition KBETR) 100.00
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot>cd C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot
+  > Item 2: price (condition KBETR) 100.00
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount) VALIDATION_ERROR - Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)e TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001238049 [VALIDATION_ERROR] Net pri
+.  > Command field: /nME5A9/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+  > Press EnterED at the first error (PO_STOP_ON_ERROR=true): PR 2001238049 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSHthe whole TO-B... | FAIL |
+  > Purchasing groups 9-37 from the clipboardROR) or after several failures in a row. See the log / report.
+  > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06un (CHECK mode): 2 PR line(s)
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendords the Buyer's attention:
+ME5A: 52 line(s), 23 without vendor code (ignored) -> 23 PR / vendor line(s) to processAP, expected 100.00 (gross 100.00, discount 0.0%)
+..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor. Buyers: B S PATIL (group 64): 2 line(s), 2 need attention
+  > Double-click grid row 0, column BANFN-> PO creation)      TO-B... | FAIL |
+  > Press Back (F3) failed
+PR 2001238049 display: [('1', '3339'), ('2', '10158'), ('3', '2058'), ('4', '3339')] (item, desired vendor) -> using only vendor 10158
+PR 2001238049: 1 item(s) -> 1 PO(s): {10158: ['2']}t_po_robot (14)\repeat_po_robot\output\output.xml
+ME21N runs in a second SAP windowop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\log.html
+=== PO for vendor 10158: 1 item(s) ['2001238049/2'] ===_robot (14)\repeat_po_robot\output\report.html
+  > Command field: /n
+  > Press Enter126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot>
+  > Command field: /nME21N
   > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 10158
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001238049
+  [ME21N] table row 1: PR cell '2001238049', item cell '2'
+  > Press Enter
+  [PR item 2001238049/2] SAP message (ignored for now): Net price must be greater than 0
   > Item 1: price (condition KBETR) 100.00
   > Press Enter
-  > Item 2: price (condition KBETR) 100.00
-  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
   > Press Enter (popup)
+  [price] SAP message (ignored for now): Statistical delivery date in the past
   > Item 1: delivery date 11.01.2027
-  > Item 2: delivery date 11.01.2027
   > Press Enter
-first try failed (DATA: Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)) -> no retry
-[ WARN ] VALIDATION_ERROR - Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
-Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001238049 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
-[ ERROR ] STOPPED at the first error (PO_STOP_ON_ERROR=true): PR 2001238049 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
+  > Press Enter
+  > Press toolbar 'Check'
+PO check OK - No messages issued during check
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 3, column BANFN
+  > Press Back (F3)
+PR 2001239916 display: [('1', '10208')] (item, desired vendor) -> using only vendor 10208
+PR 2001239916: 1 item(s) -> 1 PO(s): {10208: ['1']}
+=== PO for vendor 10208: 1 item(s) ['2001239916/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 10208
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001239916
+  [ME21N] table row 1: PR cell '2001239916', item cell '1'
+  > Press Enter
+  [PR item 2001239916/1] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
+  > Press Enter (popup)
+  [price] SAP message (ignored for now): Statistical delivery date in the past
+  > Item 1: delivery date 11.01.2027
+  > Press Enter
+  > Press Enter
+  > Press toolbar 'Check'
+PO check OK - No messages issued during check
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 4, column BANFN
+  > Press Back (F3)
+PR 2001240087 display: [('1', '11650')] (item, desired vendor) -> using only vendor 11650
+PR 2001240087: 1 item(s) -> 1 PO(s): {11650: ['1']}
+=== PO for vendor 11650: 1 item(s) ['2001240087/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 11650
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001240087
+  [ME21N] table row 1: PR cell '2001240087', item cell '1'
+  > Press Enter
+  [PR item 2001240087/1] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
+  > Press Enter (popup)
+  [price] SAP message (ignored for now): Statistical delivery date in the past
+  > Item 1: delivery date 11.01.2027
+  > Press Enter
+  > Press Enter
+  > Press toolbar 'Check'
+PO check OK - No messages issued during check
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... Second signal will force exit.
+  > Double-click grid row 5, column BANFN
+Execution forcefully stopped.
+[ ERROR ] Execution stopped by user.
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>
+
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>py -m robot --outputdir output tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups 9-37 from the clipboard
+  > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+ME5A: 52 line(s), 23 without vendor code (ignored) -> 23 PR / vendor line(s) to process
+..  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 0, column BANFN
+  > Press Back (F3)
+PR 2001238049 display: [('1', '3339'), ('2', '10158'), ('3', '2058'), ('4', '3339')] (item, desired vendor) -> using only vendor 10158
+PR 2001238049: 1 item(s) -> 1 PO(s): {10158: ['2']}
+ME21N runs in a second SAP window
+=== PO for vendor 10158: 1 item(s) ['2001238049/2'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 10158
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001238049
+  [ME21N] table row 1: PR cell '2001238049', item cell '2'
+  > Press Enter
+  [PR item 2001238049/2] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
+  > Press Enter (popup)
+  [price] SAP message (ignored for now): Statistical delivery date in the past
+  > Item 1: delivery date 11.01.2027
+  > Press Enter
+  > Press Enter
+  > Press toolbar 'Check'
+PO check OK - No messages issued during check
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 3, column BANFN
+  > Press Back (F3)
+PR 2001239916 display: [('1', '10208')] (item, desired vendor) -> using only vendor 10208
+PR 2001239916: 1 item(s) -> 1 PO(s): {10208: ['1']}
+=== PO for vendor 10208: 1 item(s) ['2001239916/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 10208
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001239916
+  [ME21N] table row 1: PR cell '2001239916', item cell '1'
+  > Press Enter
+  [PR item 2001239916/1] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
+  > Press Enter (popup)
+  [price] SAP message (ignored for now): Statistical delivery date in the past
+  > Item 1: delivery date 11.01.2027
+  > Press Enter
+  > Press Enter
+  > Press toolbar 'Check'
+PO check OK - No messages issued during check
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 4, column BANFN
+  > Press Back (F3)
+PR 2001240087 display: [('1', '11650')] (item, desired vendor) -> using only vendor 11650
+PR 2001240087: 1 item(s) -> 1 PO(s): {11650: ['1']}
+=== PO for vendor 11650: 1 item(s) ['2001240087/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 11650
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001240087
+  [ME21N] table row 1: PR cell '2001240087', item cell '1'
+  > Press Enter
+  [PR item 2001240087/1] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L< | Statistical delivery date in t
+  > Press Enter (popup)
+  [price] SAP message (ignored for now): Statistical delivery date in the past
+  > Item 1: delivery date 11.01.2027
+  > Press Enter
+  > Press Enter
+  > Press toolbar 'Check'
+PO check OK - No messages issued during check
+  > Command field: /n
+  > Press Enter
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  > Double-click grid row 5, column BANFN
+  > Press Back (F3)
+PR 2001240355 display: [('1', '11567')] (item, desired vendor) -> using only vendor 11567
+PR 2001240355: 1 item(s) -> 1 PO(s): {11567: ['1']}
+=== PO for vendor 11567: 1 item(s) ['2001240355/1'] ===
+  > Command field: /n
+  > Press Enter
+  > Command field: /nME21N
+  > Press Enter
+  > Document type: Subcontract PO-Local
+  > Type MEPO_TOPLINE-SUPERFIELD = 11567
+  > Purchasing organisation = BFLH
+  > Press Enter
+  [org data] SAP message (ignored for now): Enter Purch. Group
+  > Item 1: PR 2001240355
+  [ME21N] table row 1: PR cell '2001240355', item cell '1'
+  > Press Enter
+  [PR item 2001240355/1] SAP message (ignored for now): Net price must be greater than 0
+  > Item 1: price (condition KBETR) 100.00
+  > Press Enter
+  [price] popup: Messages | Typ | Message text | LTxt | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. >L<
+first try failed (TECH: Keyword timeout 2 minutes exceeded.) -> no retry
+[ WARN ] FAILED - Keyword timeout 2 minutes exceeded.
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... [ WARN ] SAP RECOVERY started (after error: Keyword timeout 2 minutes exceeded.)
+Second signal will force exit.
 Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
-Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.
+Execution terminated by signal
 ------------------------------------------------------------------------------
-Repeat PO run (CHECK mode): 2 PR line(s)
-  VALIDATION_ERROR: 2
+Repeat PO run (CHECK mode): 4 PR line(s)
+  CHECKED: 3
+  FAILED: 1
 
 Needs the Buyer's attention:
-  PR 2001238049/1 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
-  PR 2001238049/4 [VALIDATION_ERROR] Net price of item 2 (PR 2001238049/4) is 0.00 in SAP, expected 100.00 (gross 100.00, discount 0.0%)
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\repeat_po_report_20261209_125136.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: B S PATIL (group 64): 2 line(s), 2 need attention
+  PR 2001240355/1 [FAILED] Keyword timeout 2 minutes exceeded.
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot\output\repeat_po_report_20261209_135522.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention; B S PATIL (group 64): 2 line(s), 0 need attention; V R SHETPHALKAR (group 66): 1 line(s), 0 need attention
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
 1 task, 0 passed, 1 failed
 ==============================================================================
-Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\output.xml
-Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\log.html
-Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot\output\report.html
+Output:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot\output\output.xml
+Log:     C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot\output\log.html
+Report:  C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot\output\report.html
 
-C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (14)\repeat_po_robot>
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot>

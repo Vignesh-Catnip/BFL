@@ -1,0 +1,1376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.4 on win32)" generated="2026-12-09T13:07:04.754191" rpa="true" schemaversion="5">
+<suite id="s1" name="Repeat Po" source="C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot\tasks\repeat_po.robot">
+<kw name="Start Robot" type="SETUP">
+<kw name="Initialize Repeat PO Robot" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:05.525171" level="INFO">Repeat PO | mode CHECK | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -</msg>
+<status status="PASS" start="2026-12-09T13:07:04.877595" elapsed="0.648147"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:07:04.876162" elapsed="0.649896"/>
+</kw>
+<test id="s1-t1" name="Create Repeat Purchase Orders" line="30">
+<kw name="Read Buyer Input File" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:05.540500" level="INFO">No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)</msg>
+<msg time="2026-12-09T13:07:05.541321" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${INPUT_FILE}</arg>
+<doc>TO-BE step 1. Raises PODataError (run stops, nothing touched in SAP) when the file is missing / invalid.</doc>
+<status status="PASS" start="2026-12-09T13:07:05.530391" elapsed="0.010982"/>
+</kw>
+<kw name="Connect To SAP" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:08.787427" level="INFO">SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)</msg>
+<msg time="2026-12-09T13:07:08.787882" level="INFO">&gt; Press Enter</msg>
+<status status="PASS" start="2026-12-09T13:07:05.542214" elapsed="3.245795"/>
+</kw>
+<kw name="Load PR List From SAP" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:08.794194" level="INFO">  &gt; Command field: /nME5A</msg>
+<msg time="2026-12-09T13:07:10.317250" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:12.186018" level="INFO">  &gt; Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*</msg>
+<msg time="2026-12-09T13:07:13.808170" level="INFO">  &gt; Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH</msg>
+<msg time="2026-12-09T13:07:15.883912" level="INFO">  &gt; Purchasing groups 9-37 from the clipboard</msg>
+<msg time="2026-12-09T13:07:17.745488" level="INFO">  &gt; Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06</msg>
+<msg time="2026-12-09T13:07:20.374718" level="INFO">[ME5A] grid columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:07:20.374830" level="INFO">  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:07:20.603783" level="INFO">[ME5A] 52 PR line(s) in the list</msg>
+<msg time="2026-12-09T13:07:20.604292" level="INFO">ME5A: 52 line(s), 23 without vendor code (ignored) -&gt; 23 PR / vendor line(s) to process</msg>
+<doc>ME5A: material / purchasing-group filter, released PRs only, read the ALV grid.</doc>
+<status status="PASS" start="2026-12-09T13:07:08.792674" elapsed="11.812018"/>
+</kw>
+<kw name="Use SAP List Mode" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:20.609156" level="INFO">${sap_list} = True</msg>
+<var>${sap_list}</var>
+<doc>True when there is no input file: the PRs come from the ME5A list, one PR after the other.</doc>
+<status status="PASS" start="2026-12-09T13:07:20.608913" elapsed="0.000272"/>
+</kw>
+<if>
+<branch type="IF" condition="${sap_list}">
+<kw name="Get PR Numbers" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:20.609767" level="INFO">${prs} = ['2001238049|10158', '2001239916|10208', '2001240087|11650', '2001240355|11567', '2001240439|4437', '2001240442|10990', '2001240518|11927', '2001240621|11567', '2001240629|5822', '2001240631|5822', '2...</msg>
+<var>${prs}</var>
+<status status="PASS" start="2026-12-09T13:07:20.609590" elapsed="0.000206"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Process One PR">
+<try>
+<branch type="TRY">
+<kw name="Open PR And Read Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:20.707435" level="INFO">[ME5A] grid columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:07:20.707538" level="INFO">  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:07:20.970262" level="INFO">[ME5A] 52 PR line(s) in the list</msg>
+<msg time="2026-12-09T13:07:20.974468" level="INFO">[ME5A] open PR 2001238049 (list row 1, desired vendor 10158)</msg>
+<msg time="2026-12-09T13:07:20.974572" level="INFO">  &gt; Double-click grid row 0, column BANFN</msg>
+<msg time="2026-12-09T13:07:23.666937" level="INFO">[ME5A] PR shows 4 item(s): [('1', '3339'), ('2', '10158'), ('3', '2058'), ('4', '3339')]</msg>
+<msg time="2026-12-09T13:07:23.667043" level="INFO">  &gt; Press Back (F3)</msg>
+<msg time="2026-12-09T13:07:25.446184" level="INFO">PR 2001238049 display: [('1', '3339'), ('2', '10158'), ('3', '2058'), ('4', '3339')] (item, desired vendor) -&gt; using only vendor 10158</msg>
+<msg time="2026-12-09T13:07:25.446625" level="INFO">PR 2001238049: 1 item(s) -&gt; 1 PO(s): {10158: ['2']}</msg>
+<msg time="2026-12-09T13:07:25.450702" level="INFO">${groups} = {'10158': [(PoLine(pr_number='2001238049', pr_item='2', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=2, extra={}), PrRow(pr_number='2001238049', pr_item='2', desired_vendor='10158'...</msg>
+<var>${groups}</var>
+<arg>${pr}</arg>
+<doc>One list line (PR + vendor, token 'PR|vendor'): ME5A list (started again when the robot is not on it),
+double-click the line of this vendor, read the PR items from the PR display, F3 back. ONLY the items with this
+vendor code are used - other vendors of the same PR have their own list lines. Returns
+{vendor: [(PoLine, PrRow), ...]} = the PO for this vendor, items in item order.</doc>
+<status status="PASS" start="2026-12-09T13:07:20.610932" elapsed="4.839824"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:07:20.610844" elapsed="4.839983"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Record PR Failure" owner="RepeatPOLibrary">
+<arg>${pr}</arg>
+<arg>${error}</arg>
+<doc>The PR could not even be opened / read. Data problem -&gt; EXCEPTION, SAP problem -&gt; FAILED. Run goes on.</doc>
+<status status="NOT RUN" start="2026-12-09T13:07:25.451075" elapsed="0.000024"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:07:25.451332" elapsed="0.000024"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:07:25.451421" elapsed="0.000024"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:07:25.450919" elapsed="0.000560"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:07:20.610798" elapsed="4.840714"/>
+</try>
+<for flavor="IN">
+<iter>
+<kw name="Process One PO">
+<kw name="Start PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:27.441295" level="INFO">ME21N runs in a second SAP window</msg>
+<msg time="2026-12-09T13:07:27.441698" level="INFO">=== PO for vendor 10158: 1 item(s) ['2001238049/2'] ===</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="PASS" start="2026-12-09T13:07:25.452515" elapsed="1.993020"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<kw name="Open ME21N And Set Header" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:27.450659" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:07:28.968390" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:30.609429" level="INFO">  &gt; Command field: /nME21N</msg>
+<msg time="2026-12-09T13:07:32.125260" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:34.735585" level="INFO">  &gt; Document type: Subcontract PO-Local</msg>
+<msg time="2026-12-09T13:07:36.526708" level="INFO">Document type ZREL 'Subcontract PO-Local'</msg>
+<msg time="2026-12-09T13:07:36.606674" level="INFO">  &gt; Type MEPO_TOPLINE-SUPERFIELD = 10158</msg>
+<msg time="2026-12-09T13:07:38.218987" level="INFO">  &gt; Purchasing organisation = BFLH</msg>
+<msg time="2026-12-09T13:07:39.741176" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:41.574666" level="INFO">[org data] ignored for now: Enter Purch. Group</msg>
+<msg time="2026-12-09T13:07:41.574716" level="INFO">  [org data] SAP message (ignored for now): Enter Purch. Group</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Steps 6-7: ME21N, document type Subcontract PO - Local, vendor, purchasing organisation.</doc>
+<status status="PASS" start="2026-12-09T13:07:27.446563" elapsed="14.129145"/>
+</kw>
+<kw name="Add PR Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:41.752425" level="INFO">  &gt; Item 1: PR 2001238049</msg>
+<msg time="2026-12-09T13:07:43.462150" level="INFO">  [ME21N] table row 1: PR cell '2001238049', item cell '2'</msg>
+<msg time="2026-12-09T13:07:43.462552" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:45.441817" level="INFO">[PR item 2001238049/2] ignored for now: Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:07:45.441890" level="INFO">  [PR item 2001238049/2] SAP message (ignored for now): Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:07:45.466206" level="INFO">Purchasing org '?', purchasing group '?' (visible header tab only)</msg>
+<arg>${pairs}</arg>
+<doc>Steps 8-9: PR number + item serial per row, then verify purchasing org / group.</doc>
+<status status="PASS" start="2026-12-09T13:07:41.575928" elapsed="3.890623"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:45.467985" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>PR_ITEMS</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:07:45.466822" elapsed="0.001207"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:07:45.468257" elapsed="0.000017"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:07:45.468170" elapsed="0.000139"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:07:45.468129" elapsed="0.000207"/>
+</if>
+<kw name="Enter Prices And Delivery Dates" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:45.796446" level="INFO">  &gt; Item 1: price (condition KBETR) 100.00</msg>
+<msg time="2026-12-09T13:07:47.336986" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:49.580741" level="INFO">[price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt; | Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:07:49.647633" level="INFO">  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt; | Statistical delivery date in t</msg>
+<msg time="2026-12-09T13:07:49.648022" level="INFO">  &gt; Press Enter (popup)</msg>
+<msg time="2026-12-09T13:07:51.519077" level="INFO">[price] ignored for now: Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:07:51.519137" level="INFO">  [price] SAP message (ignored for now): Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:07:51.732320" level="INFO">  &gt; Item 1: delivery date 11.01.2027</msg>
+<msg time="2026-12-09T13:07:53.271085" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:07:55.181999" level="INFO">[delivery dates] warning: Requisition has different doc. type DPM and item cat. &gt;L&lt;</msg>
+<msg time="2026-12-09T13:07:55.182073" level="INFO">  &gt; Press Enter</msg>
+<arg>${pairs}</arg>
+<doc>Steps 10-11: gross price / discount / negotiated rate from the input file, sequential delivery dates.
+The net price SAP shows is compared with gross x (1 - discount).</doc>
+<status status="PASS" start="2026-12-09T13:07:45.468455" elapsed="11.668522"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:57.138562" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>DELIVERY_DATE</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:07:57.137158" elapsed="0.001448"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:07:57.138797" elapsed="0.000016"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:07:57.138721" elapsed="0.000122"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:07:57.138691" elapsed="0.000176"/>
+</if>
+<kw name="Check PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:57.187383" level="INFO">  &gt; Press toolbar 'Check'</msg>
+<msg time="2026-12-09T13:07:59.334358" level="INFO">[check] S: No messages issued during check</msg>
+<msg time="2026-12-09T13:07:59.334435" level="INFO">PO check OK - No messages issued during check</msg>
+<doc>Step 12: Check icon. 'Validation successful?' NO -&gt; PODataError -&gt; VALIDATION_ERROR.</doc>
+<status status="PASS" start="2026-12-09T13:07:57.138977" elapsed="2.195893"/>
+</kw>
+<kw name="PO Needs Approval" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:59.362288" level="INFO">${needs_approval} = False</msg>
+<var>${needs_approval}</var>
+<arg>${pairs}</arg>
+<doc>TO-BE note 5: PO value above PO_APPROVAL_THRESHOLD -&gt; the robot does not save it.</doc>
+<status status="PASS" start="2026-12-09T13:07:59.335099" elapsed="0.027258"/>
+</kw>
+<if>
+<branch type="IF" condition="${needs_approval}">
+<kw name="Discard PO For Approval" owner="RepeatPOLibrary">
+<doc>Leave ME21N without saving; every PR line of the PO is recorded as APPROVAL_REQUIRED.</doc>
+<status status="NOT RUN" start="2026-12-09T13:07:59.362687" elapsed="0.000023"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:07:59.362751" elapsed="0.000017"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:07:59.362507" elapsed="0.000287"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:07:59.362470" elapsed="0.000346"/>
+</if>
+<kw name="Complete PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:07:59.365100" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:08:00.883842" level="INFO">  &gt; Press Enter</msg>
+<doc>CHECK -&gt; discard without saving.  CREATE -&gt; Save (step 13) and capture the PO number.</doc>
+<status status="PASS" start="2026-12-09T13:07:59.362884" elapsed="3.169067"/>
+</kw>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<timeout value="2 minutes"/>
+<status status="PASS" start="2026-12-09T13:07:27.446090" elapsed="35.086018"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:07:27.445726" elapsed="35.086436"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Should Retry PO" owner="RepeatPOLibrary">
+<var>${retry}</var>
+<arg>${error}</arg>
+<doc>True when the PO failed with a SAP / technical error BEFORE saving and may be tried once more.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532427" elapsed="0.000023"/>
+</kw>
+<if>
+<branch type="IF" condition="${retry}">
+<kw name="Prepare Retry" owner="RepeatPOLibrary">
+<status status="NOT RUN" start="2026-12-09T13:08:02.532608" elapsed="0.000016"/>
+</kw>
+<kw name="Start PO" owner="RepeatPOLibrary">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532685" elapsed="0.000014"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533055" elapsed="0.000024"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532769" elapsed="0.000343"/>
+</branch>
+<branch type="EXCEPT" assign="${error2}">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error2}</arg>
+<arg>retried=True</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533207" elapsed="0.000015"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error2}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533355" elapsed="0.000017"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533147" elapsed="0.000254"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532742" elapsed="0.000687"/>
+</try>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532532" elapsed="0.000922"/>
+</branch>
+<branch type="ELSE">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error}</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533544" elapsed="0.000017"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533682" elapsed="0.000017"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:02.533473" elapsed="0.000253"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532514" elapsed="0.001231"/>
+</if>
+<status status="NOT RUN" start="2026-12-09T13:08:02.532271" elapsed="0.001496"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:07:27.445662" elapsed="35.088125"/>
+</try>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
+A SAP / technical failure BEFORE saving is tried once more straight away;
+a data / validation problem and anything after Save is never retried.</doc>
+<status status="PASS" start="2026-12-09T13:07:25.452205" elapsed="37.081630"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:02.534089" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="PASS" start="2026-12-09T13:08:02.533923" elapsed="0.000191"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<break>
+<status status="NOT RUN" start="2026-12-09T13:08:02.534291" elapsed="0.000047"/>
+</break>
+<status status="NOT RUN" start="2026-12-09T13:08:02.534186" elapsed="0.000206"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:02.534161" elapsed="0.000261"/>
+</if>
+<var name="${vendor}">10158</var>
+<var name="${pairs}">[(PoLine(pr_number='2001238049', pr_item='2', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=2, extra={}), PrRow(pr_number='2001238049', pr_item='2', desired_vendor='10158', fixed_ve...</var>
+<status status="PASS" start="2026-12-09T13:07:25.451947" elapsed="37.082504"/>
+</iter>
+<var>${vendor}</var>
+<var>${pairs}</var>
+<value>&amp;{groups}</value>
+<status status="PASS" start="2026-12-09T13:07:25.451600" elapsed="37.082913"/>
+</for>
+<arg>${pr}</arg>
+<doc>Open the PR from the ME5A list, read its items + vendor, then create the PO in ME21N
+(one PO per vendor of this PR - normally exactly one). Then the next PR.</doc>
+<status status="PASS" start="2026-12-09T13:07:20.610530" elapsed="41.924059"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:02.534873" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="PASS" start="2026-12-09T13:08:02.534719" elapsed="0.000186"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<kw name="Fatal Error" owner="BuiltIn">
+<arg>Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.</arg>
+<doc>Stops the whole execution.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:02.535110" elapsed="0.000022"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:02.534985" elapsed="0.000185"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:02.534964" elapsed="0.000234"/>
+</if>
+<var name="${pr}">2001238049|10158</var>
+<status status="PASS" start="2026-12-09T13:07:20.610155" elapsed="41.925073"/>
+</iter>
+<iter>
+<kw name="Process One PR">
+<try>
+<branch type="TRY">
+<kw name="Open PR And Read Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:02.641654" level="INFO">[ME5A] grid columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:08:02.641785" level="INFO">  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:08:02.910979" level="INFO">[ME5A] 52 PR line(s) in the list</msg>
+<msg time="2026-12-09T13:08:02.915606" level="INFO">[ME5A] open PR 2001239916 (list row 4, desired vendor 10208)</msg>
+<msg time="2026-12-09T13:08:02.915699" level="INFO">  &gt; Double-click grid row 3, column BANFN</msg>
+<msg time="2026-12-09T13:08:05.678691" level="INFO">[ME5A] PR shows 1 item(s): [('1', '10208')]</msg>
+<msg time="2026-12-09T13:08:05.678792" level="INFO">  &gt; Press Back (F3)</msg>
+<msg time="2026-12-09T13:08:07.587535" level="INFO">PR 2001239916 display: [('1', '10208')] (item, desired vendor) -&gt; using only vendor 10208</msg>
+<msg time="2026-12-09T13:08:07.587922" level="INFO">PR 2001239916: 1 item(s) -&gt; 1 PO(s): {10208: ['1']}</msg>
+<msg time="2026-12-09T13:08:07.592254" level="INFO">${groups} = {'10208': [(PoLine(pr_number='2001239916', pr_item='1', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=3, extra={}), PrRow(pr_number='2001239916', pr_item='1', desired_vendor='10208'...</msg>
+<var>${groups}</var>
+<arg>${pr}</arg>
+<doc>One list line (PR + vendor, token 'PR|vendor'): ME5A list (started again when the robot is not on it),
+double-click the line of this vendor, read the PR items from the PR display, F3 back. ONLY the items with this
+vendor code are used - other vendors of the same PR have their own list lines. Returns
+{vendor: [(PoLine, PrRow), ...]} = the PO for this vendor, items in item order.</doc>
+<status status="PASS" start="2026-12-09T13:08:02.536833" elapsed="5.055478"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:08:02.536734" elapsed="5.055693"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Record PR Failure" owner="RepeatPOLibrary">
+<arg>${pr}</arg>
+<arg>${error}</arg>
+<doc>The PR could not even be opened / read. Data problem -&gt; EXCEPTION, SAP problem -&gt; FAILED. Run goes on.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:07.592670" elapsed="0.000028"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:07.592933" elapsed="0.000025"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:08:07.593005" elapsed="0.000026"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:08:07.592513" elapsed="0.000554"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:02.536698" elapsed="5.056406"/>
+</try>
+<for flavor="IN">
+<iter>
+<kw name="Process One PO">
+<kw name="Start PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:07.594283" level="INFO">=== PO for vendor 10208: 1 item(s) ['2001239916/1'] ===</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="PASS" start="2026-12-09T13:08:07.594067" elapsed="0.000453"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<kw name="Open ME21N And Set Header" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:07.597136" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:08:09.114925" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:10.695167" level="INFO">  &gt; Command field: /nME21N</msg>
+<msg time="2026-12-09T13:08:12.210879" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:14.777316" level="INFO">  &gt; Document type: Subcontract PO-Local</msg>
+<msg time="2026-12-09T13:08:16.531037" level="INFO">Document type ZREL 'Subcontract PO-Local'</msg>
+<msg time="2026-12-09T13:08:16.618751" level="INFO">  &gt; Type MEPO_TOPLINE-SUPERFIELD = 10208</msg>
+<msg time="2026-12-09T13:08:18.236999" level="INFO">  &gt; Purchasing organisation = BFLH</msg>
+<msg time="2026-12-09T13:08:19.763392" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:21.608740" level="INFO">[org data] ignored for now: Enter Purch. Group</msg>
+<msg time="2026-12-09T13:08:21.608793" level="INFO">  [org data] SAP message (ignored for now): Enter Purch. Group</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Steps 6-7: ME21N, document type Subcontract PO - Local, vendor, purchasing organisation.</doc>
+<status status="PASS" start="2026-12-09T13:08:07.595253" elapsed="14.014312"/>
+</kw>
+<kw name="Add PR Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:21.829097" level="INFO">  &gt; Item 1: PR 2001239916</msg>
+<msg time="2026-12-09T13:08:23.531096" level="INFO">  [ME21N] table row 1: PR cell '2001239916', item cell '1'</msg>
+<msg time="2026-12-09T13:08:23.531406" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:25.494198" level="INFO">[PR item 2001239916/1] ignored for now: Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:08:25.494260" level="INFO">  [PR item 2001239916/1] SAP message (ignored for now): Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:08:25.527212" level="INFO">Purchasing org '?', purchasing group '?' (visible header tab only)</msg>
+<arg>${pairs}</arg>
+<doc>Steps 8-9: PR number + item serial per row, then verify purchasing org / group.</doc>
+<status status="PASS" start="2026-12-09T13:08:21.609750" elapsed="3.917702"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:25.528628" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>PR_ITEMS</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:08:25.527679" elapsed="0.001005"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:08:25.528908" elapsed="0.000023"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:08:25.528823" elapsed="0.000140"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:25.528783" elapsed="0.000202"/>
+</if>
+<kw name="Enter Prices And Delivery Dates" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:25.900157" level="INFO">  &gt; Item 1: price (condition KBETR) 100.00</msg>
+<msg time="2026-12-09T13:08:27.438433" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:29.607298" level="INFO">[price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt; | Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:08:29.694902" level="INFO">  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt; | Statistical delivery date in t</msg>
+<msg time="2026-12-09T13:08:29.695223" level="INFO">  &gt; Press Enter (popup)</msg>
+<msg time="2026-12-09T13:08:31.563961" level="INFO">[price] ignored for now: Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:08:31.564018" level="INFO">  [price] SAP message (ignored for now): Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:08:31.749864" level="INFO">  &gt; Item 1: delivery date 11.01.2027</msg>
+<msg time="2026-12-09T13:08:33.289643" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:35.178062" level="INFO">[delivery dates] warning: Requisition has different doc. type DPM and item cat. &gt;L&lt;</msg>
+<msg time="2026-12-09T13:08:35.178121" level="INFO">  &gt; Press Enter</msg>
+<arg>${pairs}</arg>
+<doc>Steps 10-11: gross price / discount / negotiated rate from the input file, sequential delivery dates.
+The net price SAP shows is compared with gross x (1 - discount).</doc>
+<status status="PASS" start="2026-12-09T13:08:25.529119" elapsed="11.639674"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:37.169947" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>DELIVERY_DATE</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:08:37.168994" elapsed="0.001003"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:08:37.170191" elapsed="0.000016"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:08:37.170119" elapsed="0.000114"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:37.170085" elapsed="0.000169"/>
+</if>
+<kw name="Check PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:37.201393" level="INFO">  &gt; Press toolbar 'Check'</msg>
+<msg time="2026-12-09T13:08:39.309412" level="INFO">[check] S: No messages issued during check</msg>
+<msg time="2026-12-09T13:08:39.309472" level="INFO">PO check OK - No messages issued during check</msg>
+<doc>Step 12: Check icon. 'Validation successful?' NO -&gt; PODataError -&gt; VALIDATION_ERROR.</doc>
+<status status="PASS" start="2026-12-09T13:08:37.170365" elapsed="2.139539"/>
+</kw>
+<kw name="PO Needs Approval" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:39.334701" level="INFO">${needs_approval} = False</msg>
+<var>${needs_approval}</var>
+<arg>${pairs}</arg>
+<doc>TO-BE note 5: PO value above PO_APPROVAL_THRESHOLD -&gt; the robot does not save it.</doc>
+<status status="PASS" start="2026-12-09T13:08:39.310108" elapsed="0.024662"/>
+</kw>
+<if>
+<branch type="IF" condition="${needs_approval}">
+<kw name="Discard PO For Approval" owner="RepeatPOLibrary">
+<doc>Leave ME21N without saving; every PR line of the PO is recorded as APPROVAL_REQUIRED.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:39.335121" elapsed="0.000023"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:08:39.335225" elapsed="0.000019"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:08:39.334936" elapsed="0.000336"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:39.334886" elapsed="0.000409"/>
+</if>
+<kw name="Complete PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:39.337262" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:08:40.853789" level="INFO">  &gt; Press Enter</msg>
+<doc>CHECK -&gt; discard without saving.  CREATE -&gt; Save (step 13) and capture the PO number.</doc>
+<status status="PASS" start="2026-12-09T13:08:39.335365" elapsed="3.175985"/>
+</kw>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<timeout value="2 minutes"/>
+<status status="PASS" start="2026-12-09T13:08:07.594881" elapsed="34.916581"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:08:07.594630" elapsed="34.916884"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Should Retry PO" owner="RepeatPOLibrary">
+<var>${retry}</var>
+<arg>${error}</arg>
+<doc>True when the PO failed with a SAP / technical error BEFORE saving and may be tried once more.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.511735" elapsed="0.000023"/>
+</kw>
+<if>
+<branch type="IF" condition="${retry}">
+<kw name="Prepare Retry" owner="RepeatPOLibrary">
+<status status="NOT RUN" start="2026-12-09T13:08:42.511959" elapsed="0.000024"/>
+</kw>
+<kw name="Start PO" owner="RepeatPOLibrary">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.512073" elapsed="0.000021"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.512644" elapsed="0.000054"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:42.512205" elapsed="0.000557"/>
+</branch>
+<branch type="EXCEPT" assign="${error2}">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error2}</arg>
+<arg>retried=True</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.512994" elapsed="0.000029"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error2}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.513272" elapsed="0.000030"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:42.512848" elapsed="0.000501"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:08:42.512164" elapsed="0.001229"/>
+</try>
+<status status="NOT RUN" start="2026-12-09T13:08:42.511844" elapsed="0.001588"/>
+</branch>
+<branch type="ELSE">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error}</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.513589" elapsed="0.000025"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.513853" elapsed="0.000032"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:42.513469" elapsed="0.000460"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:08:42.511823" elapsed="0.002138"/>
+</if>
+<status status="NOT RUN" start="2026-12-09T13:08:42.511583" elapsed="0.002414"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:07.594592" elapsed="34.919439"/>
+</try>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
+A SAP / technical failure BEFORE saving is tried once more straight away;
+a data / validation problem and anything after Save is never retried.</doc>
+<status status="PASS" start="2026-12-09T13:08:07.593737" elapsed="34.920381"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:42.514480" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="PASS" start="2026-12-09T13:08:42.514248" elapsed="0.000268"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<break>
+<status status="NOT RUN" start="2026-12-09T13:08:42.514706" elapsed="0.000056"/>
+</break>
+<status status="NOT RUN" start="2026-12-09T13:08:42.514615" elapsed="0.000183"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:42.514588" elapsed="0.000240"/>
+</if>
+<var name="${vendor}">10208</var>
+<var name="${pairs}">[(PoLine(pr_number='2001239916', pr_item='1', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=3, extra={}), PrRow(pr_number='2001239916', pr_item='1', desired_vendor='10208', fixed_ve...</var>
+<status status="PASS" start="2026-12-09T13:08:07.593437" elapsed="34.921420"/>
+</iter>
+<var>${vendor}</var>
+<var>${pairs}</var>
+<value>&amp;{groups}</value>
+<status status="PASS" start="2026-12-09T13:08:07.593167" elapsed="34.921739"/>
+</for>
+<arg>${pr}</arg>
+<doc>Open the PR from the ME5A list, read its items + vendor, then create the PO in ME21N
+(one PO per vendor of this PR - normally exactly one). Then the next PR.</doc>
+<status status="PASS" start="2026-12-09T13:08:02.536414" elapsed="39.978585"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:42.515331" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="PASS" start="2026-12-09T13:08:42.515139" elapsed="0.000226"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<kw name="Fatal Error" owner="BuiltIn">
+<arg>Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.</arg>
+<doc>Stops the whole execution.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:42.515616" elapsed="0.000027"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:08:42.515457" elapsed="0.000232"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:42.515433" elapsed="0.000290"/>
+</if>
+<var name="${pr}">2001239916|10208</var>
+<status status="PASS" start="2026-12-09T13:08:02.535999" elapsed="39.979757"/>
+</iter>
+<iter>
+<kw name="Process One PR">
+<try>
+<branch type="TRY">
+<kw name="Open PR And Read Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:42.647518" level="INFO">[ME5A] grid columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:08:42.647616" level="INFO">  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:08:42.913971" level="INFO">[ME5A] 52 PR line(s) in the list</msg>
+<msg time="2026-12-09T13:08:42.917631" level="INFO">[ME5A] open PR 2001240087 (list row 5, desired vendor 11650)</msg>
+<msg time="2026-12-09T13:08:42.917701" level="INFO">  &gt; Double-click grid row 4, column BANFN</msg>
+<msg time="2026-12-09T13:08:45.682918" level="INFO">[ME5A] PR shows 1 item(s): [('1', '11650')]</msg>
+<msg time="2026-12-09T13:08:45.683039" level="INFO">  &gt; Press Back (F3)</msg>
+<msg time="2026-12-09T13:08:47.474342" level="INFO">PR 2001240087 display: [('1', '11650')] (item, desired vendor) -&gt; using only vendor 11650</msg>
+<msg time="2026-12-09T13:08:47.474968" level="INFO">PR 2001240087: 1 item(s) -&gt; 1 PO(s): {11650: ['1']}</msg>
+<msg time="2026-12-09T13:08:47.478745" level="INFO">${groups} = {'11650': [(PoLine(pr_number='2001240087', pr_item='1', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=4, extra={}), PrRow(pr_number='2001240087', pr_item='1', desired_vendor='11650'...</msg>
+<var>${groups}</var>
+<arg>${pr}</arg>
+<doc>One list line (PR + vendor, token 'PR|vendor'): ME5A list (started again when the robot is not on it),
+double-click the line of this vendor, read the PR items from the PR display, F3 back. ONLY the items with this
+vendor code are used - other vendors of the same PR have their own list lines. Returns
+{vendor: [(PoLine, PrRow), ...]} = the PO for this vendor, items in item order.</doc>
+<status status="PASS" start="2026-12-09T13:08:42.516958" elapsed="4.961853"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:08:42.516842" elapsed="4.962039"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Record PR Failure" owner="RepeatPOLibrary">
+<arg>${pr}</arg>
+<arg>${error}</arg>
+<doc>The PR could not even be opened / read. Data problem -&gt; EXCEPTION, SAP problem -&gt; FAILED. Run goes on.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:47.479090" elapsed="0.000023"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:08:47.479333" elapsed="0.000025"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:08:47.479409" elapsed="0.000016"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:08:47.478948" elapsed="0.000504"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:42.516788" elapsed="4.962701"/>
+</try>
+<for flavor="IN">
+<iter>
+<kw name="Process One PO">
+<kw name="Start PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:47.480416" level="INFO">=== PO for vendor 11650: 1 item(s) ['2001240087/1'] ===</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="PASS" start="2026-12-09T13:08:47.480302" elapsed="0.000347"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<kw name="Open ME21N And Set Header" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:08:47.483350" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:08:48.996828" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:50.561571" level="INFO">  &gt; Command field: /nME21N</msg>
+<msg time="2026-12-09T13:08:52.078072" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:08:54.559505" level="INFO">  &gt; Document type: Subcontract PO-Local</msg>
+<msg time="2026-12-09T13:08:56.278362" level="INFO">Document type ZREL 'Subcontract PO-Local'</msg>
+<msg time="2026-12-09T13:08:56.359798" level="INFO">  &gt; Type MEPO_TOPLINE-SUPERFIELD = 11650</msg>
+<msg time="2026-12-09T13:08:58.020785" level="INFO">  &gt; Purchasing organisation = BFLH</msg>
+<msg time="2026-12-09T13:08:59.543336" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:01.374831" level="INFO">[org data] ignored for now: Enter Purch. Group</msg>
+<msg time="2026-12-09T13:09:01.374886" level="INFO">  [org data] SAP message (ignored for now): Enter Purch. Group</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Steps 6-7: ME21N, document type Subcontract PO - Local, vendor, purchasing organisation.</doc>
+<status status="PASS" start="2026-12-09T13:08:47.481294" elapsed="13.894477"/>
+</kw>
+<kw name="Add PR Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:01.571567" level="INFO">  &gt; Item 1: PR 2001240087</msg>
+<msg time="2026-12-09T13:09:03.281324" level="INFO">  [ME21N] table row 1: PR cell '2001240087', item cell '1'</msg>
+<msg time="2026-12-09T13:09:03.281641" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:05.254768" level="INFO">[PR item 2001240087/1] ignored for now: Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:09:05.254838" level="INFO">  [PR item 2001240087/1] SAP message (ignored for now): Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:09:05.282467" level="INFO">Purchasing org '?', purchasing group '?' (visible header tab only)</msg>
+<arg>${pairs}</arg>
+<doc>Steps 8-9: PR number + item serial per row, then verify purchasing org / group.</doc>
+<status status="PASS" start="2026-12-09T13:09:01.375982" elapsed="3.906717"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:05.283809" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>PR_ITEMS</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:09:05.282906" elapsed="0.000946"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:09:05.284062" elapsed="0.000016"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:09:05.283984" elapsed="0.000121"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:05.283948" elapsed="0.000178"/>
+</if>
+<kw name="Enter Prices And Delivery Dates" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:05.675385" level="INFO">  &gt; Item 1: price (condition KBETR) 100.00</msg>
+<msg time="2026-12-09T13:09:07.215440" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:09.456572" level="INFO">[price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt; | Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:09:09.551971" level="INFO">  [price] popup: Messages | Typ | Message text | LTxt | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt; | Statistical delivery date in t</msg>
+<msg time="2026-12-09T13:09:09.552290" level="INFO">  &gt; Press Enter (popup)</msg>
+<msg time="2026-12-09T13:09:11.403951" level="INFO">[price] ignored for now: Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:09:11.404004" level="INFO">  [price] SAP message (ignored for now): Statistical delivery date in the past</msg>
+<msg time="2026-12-09T13:09:11.605394" level="INFO">  &gt; Item 1: delivery date 11.01.2027</msg>
+<msg time="2026-12-09T13:09:13.144143" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:15.064709" level="INFO">[delivery dates] warning: Requisition has different doc. type DPM and item cat. &gt;L&lt;</msg>
+<msg time="2026-12-09T13:09:15.064776" level="INFO">  &gt; Press Enter</msg>
+<arg>${pairs}</arg>
+<doc>Steps 10-11: gross price / discount / negotiated rate from the input file, sequential delivery dates.
+The net price SAP shows is compared with gross x (1 - discount).</doc>
+<status status="PASS" start="2026-12-09T13:09:05.284245" elapsed="11.740938"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:17.026428" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>DELIVERY_DATE</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:09:17.025389" elapsed="0.001085"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:09:17.026679" elapsed="0.000016"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:09:17.026602" elapsed="0.000119"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:17.026569" elapsed="0.000172"/>
+</if>
+<kw name="Check PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:17.060237" level="INFO">  &gt; Press toolbar 'Check'</msg>
+<msg time="2026-12-09T13:09:19.168137" level="INFO">[check] S: No messages issued during check</msg>
+<msg time="2026-12-09T13:09:19.168197" level="INFO">PO check OK - No messages issued during check</msg>
+<doc>Step 12: Check icon. 'Validation successful?' NO -&gt; PODataError -&gt; VALIDATION_ERROR.</doc>
+<status status="PASS" start="2026-12-09T13:09:17.026862" elapsed="2.141790"/>
+</kw>
+<kw name="PO Needs Approval" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:19.192039" level="INFO">${needs_approval} = False</msg>
+<var>${needs_approval}</var>
+<arg>${pairs}</arg>
+<doc>TO-BE note 5: PO value above PO_APPROVAL_THRESHOLD -&gt; the robot does not save it.</doc>
+<status status="PASS" start="2026-12-09T13:09:19.168845" elapsed="0.023270"/>
+</kw>
+<if>
+<branch type="IF" condition="${needs_approval}">
+<kw name="Discard PO For Approval" owner="RepeatPOLibrary">
+<doc>Leave ME21N without saving; every PR line of the PO is recorded as APPROVAL_REQUIRED.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:19.192523" elapsed="0.000031"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:09:19.192612" elapsed="0.000022"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:09:19.192296" elapsed="0.000371"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:19.192253" elapsed="0.000445"/>
+</if>
+<kw name="Complete PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:19.195611" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:09:20.711606" level="INFO">  &gt; Press Enter</msg>
+<doc>CHECK -&gt; discard without saving.  CREATE -&gt; Save (step 13) and capture the PO number.</doc>
+<status status="PASS" start="2026-12-09T13:09:19.192799" elapsed="3.160484"/>
+</kw>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<timeout value="2 minutes"/>
+<status status="PASS" start="2026-12-09T13:08:47.481001" elapsed="34.872436"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:08:47.480765" elapsed="34.872743"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Should Retry PO" owner="RepeatPOLibrary">
+<var>${retry}</var>
+<arg>${error}</arg>
+<doc>True when the PO failed with a SAP / technical error BEFORE saving and may be tried once more.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.353802" elapsed="0.000031"/>
+</kw>
+<if>
+<branch type="IF" condition="${retry}">
+<kw name="Prepare Retry" owner="RepeatPOLibrary">
+<status status="NOT RUN" start="2026-12-09T13:09:22.354059" elapsed="0.000026"/>
+</kw>
+<kw name="Start PO" owner="RepeatPOLibrary">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354178" elapsed="0.000022"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354672" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354311" elapsed="0.000427"/>
+</branch>
+<branch type="EXCEPT" assign="${error2}">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error2}</arg>
+<arg>retried=True</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354841" elapsed="0.000016"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error2}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354990" elapsed="0.000017"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354773" elapsed="0.000265"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:09:22.354268" elapsed="0.000794"/>
+</try>
+<status status="NOT RUN" start="2026-12-09T13:09:22.353945" elapsed="0.001138"/>
+</branch>
+<branch type="ELSE">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error}</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.355166" elapsed="0.000015"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.355319" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:09:22.355102" elapsed="0.000269"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:09:22.353921" elapsed="0.001468"/>
+</if>
+<status status="NOT RUN" start="2026-12-09T13:09:22.353606" elapsed="0.001808"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:08:47.480731" elapsed="34.874705"/>
+</try>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
+A SAP / technical failure BEFORE saving is tried once more straight away;
+a data / validation problem and anything after Save is never retried.</doc>
+<status status="PASS" start="2026-12-09T13:08:47.480017" elapsed="34.875474"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:22.355747" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="PASS" start="2026-12-09T13:09:22.355576" elapsed="0.000195"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<break>
+<status status="NOT RUN" start="2026-12-09T13:09:22.355893" elapsed="0.000019"/>
+</break>
+<status status="NOT RUN" start="2026-12-09T13:09:22.355830" elapsed="0.000104"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:22.355815" elapsed="0.000136"/>
+</if>
+<var name="${vendor}">11650</var>
+<var name="${pairs}">[(PoLine(pr_number='2001240087', pr_item='1', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=4, extra={}), PrRow(pr_number='2001240087', pr_item='1', desired_vendor='11650', fixed_ve...</var>
+<status status="PASS" start="2026-12-09T13:08:47.479765" elapsed="34.876210"/>
+</iter>
+<var>${vendor}</var>
+<var>${pairs}</var>
+<value>&amp;{groups}</value>
+<status status="PASS" start="2026-12-09T13:08:47.479541" elapsed="34.876470"/>
+</for>
+<arg>${pr}</arg>
+<doc>Open the PR from the ME5A list, read its items + vendor, then create the PO in ME21N
+(one PO per vendor of this PR - normally exactly one). Then the next PR.</doc>
+<status status="PASS" start="2026-12-09T13:08:42.516468" elapsed="39.839598"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:22.356257" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="PASS" start="2026-12-09T13:09:22.356152" elapsed="0.000127"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<kw name="Fatal Error" owner="BuiltIn">
+<arg>Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.</arg>
+<doc>Stops the whole execution.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:22.356424" elapsed="0.000015"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:09:22.356333" elapsed="0.000135"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:22.356319" elapsed="0.000170"/>
+</if>
+<var name="${pr}">2001240087|11650</var>
+<status status="PASS" start="2026-12-09T13:08:42.516141" elapsed="39.840368"/>
+</iter>
+<iter>
+<kw name="Process One PR">
+<try>
+<branch type="TRY">
+<kw name="Open PR And Read Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:22.458314" level="INFO">[ME5A] grid columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:09:22.458456" level="INFO">  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor</msg>
+<msg time="2026-12-09T13:09:22.762675" level="INFO">[ME5A] 52 PR line(s) in the list</msg>
+<msg time="2026-12-09T13:09:22.767361" level="INFO">[ME5A] open PR 2001240355 (list row 6, desired vendor 11567)</msg>
+<msg time="2026-12-09T13:09:22.767468" level="INFO">  &gt; Double-click grid row 5, column BANFN</msg>
+<msg time="2026-12-09T13:09:25.635079" level="INFO">[ME5A] PR shows 1 item(s): [('1', '11567')]</msg>
+<msg time="2026-12-09T13:09:25.635176" level="INFO">  &gt; Press Back (F3)</msg>
+<msg time="2026-12-09T13:09:27.442178" level="INFO">PR 2001240355 display: [('1', '11567')] (item, desired vendor) -&gt; using only vendor 11567</msg>
+<msg time="2026-12-09T13:09:27.442644" level="INFO">PR 2001240355: 1 item(s) -&gt; 1 PO(s): {11567: ['1']}</msg>
+<msg time="2026-12-09T13:09:27.448052" level="INFO">${groups} = {'11567': [(PoLine(pr_number='2001240355', pr_item='1', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=5, extra={}), PrRow(pr_number='2001240355', pr_item='1', desired_vendor='11567'...</msg>
+<var>${groups}</var>
+<arg>${pr}</arg>
+<doc>One list line (PR + vendor, token 'PR|vendor'): ME5A list (started again when the robot is not on it),
+double-click the line of this vendor, read the PR items from the PR display, F3 back. ONLY the items with this
+vendor code are used - other vendors of the same PR have their own list lines. Returns
+{vendor: [(PoLine, PrRow), ...]} = the PO for this vendor, items in item order.</doc>
+<status status="PASS" start="2026-12-09T13:09:22.357148" elapsed="5.090972"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:09:22.357076" elapsed="5.091121"/>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Record PR Failure" owner="RepeatPOLibrary">
+<arg>${pr}</arg>
+<arg>${error}</arg>
+<doc>The PR could not even be opened / read. Data problem -&gt; EXCEPTION, SAP problem -&gt; FAILED. Run goes on.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:27.448415" elapsed="0.000024"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:09:27.448667" elapsed="0.000023"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:09:27.448734" elapsed="0.000018"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:09:27.448266" elapsed="0.000509"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:22.357053" elapsed="5.091748"/>
+</try>
+<for flavor="IN">
+<iter>
+<kw name="Process One PO">
+<kw name="Start PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:27.449920" level="INFO">=== PO for vendor 11567: 1 item(s) ['2001240355/1'] ===</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="PASS" start="2026-12-09T13:09:27.449744" elapsed="0.000528"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<kw name="Open ME21N And Set Header" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:27.453499" level="INFO">  &gt; Command field: /n</msg>
+<msg time="2026-12-09T13:09:28.970741" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:30.570651" level="INFO">  &gt; Command field: /nME21N</msg>
+<msg time="2026-12-09T13:09:32.085611" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:34.682130" level="INFO">  &gt; Document type: Subcontract PO-Local</msg>
+<msg time="2026-12-09T13:09:36.450668" level="INFO">Document type ZREL 'Subcontract PO-Local'</msg>
+<msg time="2026-12-09T13:09:36.522348" level="INFO">  &gt; Type MEPO_TOPLINE-SUPERFIELD = 11567</msg>
+<msg time="2026-12-09T13:09:38.130111" level="INFO">  &gt; Purchasing organisation = BFLH</msg>
+<msg time="2026-12-09T13:09:39.652725" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:41.476222" level="INFO">[org data] ignored for now: Enter Purch. Group</msg>
+<msg time="2026-12-09T13:09:41.476293" level="INFO">  [org data] SAP message (ignored for now): Enter Purch. Group</msg>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Steps 6-7: ME21N, document type Subcontract PO - Local, vendor, purchasing organisation.</doc>
+<status status="PASS" start="2026-12-09T13:09:27.450945" elapsed="14.026619"/>
+</kw>
+<kw name="Add PR Items" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:41.673994" level="INFO">  &gt; Item 1: PR 2001240355</msg>
+<msg time="2026-12-09T13:09:43.374073" level="INFO">  [ME21N] table row 1: PR cell '2001240355', item cell '1'</msg>
+<msg time="2026-12-09T13:09:43.374399" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:45.309403" level="INFO">[PR item 2001240355/1] ignored for now: Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:09:45.309463" level="INFO">  [PR item 2001240355/1] SAP message (ignored for now): Net price must be greater than 0</msg>
+<msg time="2026-12-09T13:09:45.334437" level="INFO">Purchasing org '?', purchasing group '?' (visible header tab only)</msg>
+<arg>${pairs}</arg>
+<doc>Steps 8-9: PR number + item serial per row, then verify purchasing org / group.</doc>
+<status status="PASS" start="2026-12-09T13:09:41.477771" elapsed="3.856908"/>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:45.335975" level="INFO">${stop} = False</msg>
+<var>${stop}</var>
+<arg>PR_ITEMS</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="PASS" start="2026-12-09T13:09:45.334886" elapsed="0.001130"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:09:45.336220" elapsed="0.000016"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:09:45.336142" elapsed="0.000124"/>
+</branch>
+<status status="PASS" start="2026-12-09T13:09:45.336108" elapsed="0.000178"/>
+</if>
+<kw name="Enter Prices And Delivery Dates" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:09:45.678587" level="INFO">  &gt; Item 1: price (condition KBETR) 100.00</msg>
+<msg time="2026-12-09T13:09:47.215096" level="INFO">  &gt; Press Enter</msg>
+<msg time="2026-12-09T13:09:49.332441" level="INFO">[price] popup: Messages | Typ | Message text | LTxt | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt;</msg>
+<msg time="2026-12-09T13:09:49.429389" level="INFO">  [price] popup: Messages | Typ | Message text | LTxt | Item 1 | Enter Tax code | Item 1 Sch. Line 1 | Requisition has different doc. type DPM and item cat. &gt;L&lt;</msg>
+<msg time="2026-12-09T13:55:21.745481" level="FAIL">Keyword timeout 2 minutes exceeded.</msg>
+<arg>${pairs}</arg>
+<doc>Steps 10-11: gross price / discount / negotiated rate from the input file, sequential delivery dates.
+The net price SAP shows is compared with gross x (1 - discount).</doc>
+<status status="FAIL" start="2026-12-09T13:09:45.336403" elapsed="2736.409140">Keyword timeout 2 minutes exceeded.</status>
+</kw>
+<kw name="Stop After Step" owner="RepeatPOLibrary">
+<var>${stop}</var>
+<arg>DELIVERY_DATE</arg>
+<doc>PO_STOP_AFTER=PR_ITEMS / DELIVERY_DATE: ME21N is left right after that step (nothing checked / saved).</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.745745" elapsed="0.000034"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<return>
+<status status="NOT RUN" start="2026-12-09T13:55:21.745920" elapsed="0.000015"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:55:21.745869" elapsed="0.000092"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:21.745845" elapsed="0.000135"/>
+</if>
+<kw name="Check PO" owner="RepeatPOLibrary">
+<doc>Step 12: Check icon. 'Validation successful?' NO -&gt; PODataError -&gt; VALIDATION_ERROR.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746052" elapsed="0.000051"/>
+</kw>
+<kw name="PO Needs Approval" owner="RepeatPOLibrary">
+<var>${needs_approval}</var>
+<arg>${pairs}</arg>
+<doc>TO-BE note 5: PO value above PO_APPROVAL_THRESHOLD -&gt; the robot does not save it.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746209" elapsed="0.000022"/>
+</kw>
+<if>
+<branch type="IF" condition="${needs_approval}">
+<kw name="Discard PO For Approval" owner="RepeatPOLibrary">
+<doc>Leave ME21N without saving; every PR line of the PO is recorded as APPROVAL_REQUIRED.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746370" elapsed="0.000017"/>
+</kw>
+<return>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746426" elapsed="0.000013"/>
+</return>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746297" elapsed="0.000162"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746281" elapsed="0.000196"/>
+</if>
+<kw name="Complete PO" owner="RepeatPOLibrary">
+<doc>CHECK -&gt; discard without saving.  CREATE -&gt; Save (step 13) and capture the PO number.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.746537" elapsed="0.000016"/>
+</kw>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<timeout value="2 minutes"/>
+<status status="FAIL" start="2026-12-09T13:09:27.450639" elapsed="2754.296049">Keyword timeout 2 minutes exceeded.</status>
+</kw>
+<status status="FAIL" start="2026-12-09T13:09:27.450390" elapsed="2754.296381">Keyword timeout 2 minutes exceeded.</status>
+</branch>
+<branch type="EXCEPT" assign="${error}">
+<kw name="Should Retry PO" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:55:21.747151" level="INFO">first try failed (TECH: Keyword timeout 2 minutes exceeded.) -&gt; no retry</msg>
+<msg time="2026-12-09T13:55:21.754468" level="INFO">${retry} = False</msg>
+<var>${retry}</var>
+<arg>${error}</arg>
+<doc>True when the PO failed with a SAP / technical error BEFORE saving and may be tried once more.</doc>
+<status status="PASS" start="2026-12-09T13:55:21.746977" elapsed="0.007551"/>
+</kw>
+<if>
+<branch type="IF" condition="${retry}">
+<kw name="Prepare Retry" owner="RepeatPOLibrary">
+<status status="NOT RUN" start="2026-12-09T13:55:21.754842" elapsed="0.000024"/>
+</kw>
+<kw name="Start PO" owner="RepeatPOLibrary">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>Reset the per-PO state before the steps run.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.754939" elapsed="0.000017"/>
+</kw>
+<try>
+<branch type="TRY">
+<kw name="Run PO Steps">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE steps 6-13 for one vendor. Each step has its own timeout.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.755367" elapsed="0.000034"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:55:21.755039" elapsed="0.000435"/>
+</branch>
+<branch type="EXCEPT" assign="${error2}">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<arg>${error2}</arg>
+<arg>retried=True</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.755601" elapsed="0.000016"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<arg>${error2}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:21.755765" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:55:21.755518" elapsed="0.000297"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:21.755004" elapsed="0.000836"/>
+</try>
+<status status="NOT RUN" start="2026-12-09T13:55:21.754678" elapsed="0.001184"/>
+</branch>
+<branch type="ELSE">
+<kw name="Record PO Failure" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:55:21.756135" level="WARN">FAILED - Keyword timeout 2 minutes exceeded.</msg>
+<arg>${error}</arg>
+<doc>Classify the error and write it to every PR line of the PO. Buyer notification = the report.</doc>
+<status status="PASS" start="2026-12-09T13:55:21.755949" elapsed="0.001332"/>
+</kw>
+<kw name="Handle SAP Hang If Needed">
+<kw name="Ensure SAP Responding" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:55:21.758910" level="WARN">SAP RECOVERY started (after error: Keyword timeout 2 minutes exceeded.)</msg>
+<var>${ok}</var>
+<arg>${error}</arg>
+<doc>After a failed PO: True when SAP is usable for the next one, False -&gt; the run must stop.</doc>
+<status status="FAIL" start="2026-12-09T13:55:21.757887" elapsed="0.257104">Execution terminated by signal</status>
+</kw>
+<if>
+<branch type="IF" condition="not ${ok}">
+<kw name="Fatal Error" owner="BuiltIn">
+<arg>SAP could not be recovered - run stopped. Remaining POs were not touched.</arg>
+<doc>Stops the whole execution.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.015402" elapsed="0.000053"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:55:22.015241" elapsed="0.000266"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:22.015198" elapsed="0.000343"/>
+</if>
+<arg>${error}</arg>
+<doc>After a failed PO make sure SAP is usable for the next one. If SAP cannot be
+recovered the run STOPS; POs not yet processed stay untouched.</doc>
+<status status="FAIL" start="2026-12-09T13:55:21.757517" elapsed="0.258148">Execution terminated by signal</status>
+</kw>
+<status status="FAIL" start="2026-12-09T13:55:21.755882" elapsed="0.259843">Execution terminated by signal</status>
+</branch>
+<status status="FAIL" start="2026-12-09T13:55:21.754640" elapsed="0.261116">Execution terminated by signal</status>
+</if>
+<status status="FAIL" start="2026-12-09T13:55:21.746881" elapsed="0.268915">Execution terminated by signal</status>
+</branch>
+<status status="FAIL" start="2026-12-09T13:09:27.450352" elapsed="2754.565485">Execution terminated by signal</status>
+</try>
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
+A SAP / technical failure BEFORE saving is tried once more straight away;
+a data / validation problem and anything after Save is never retried.</doc>
+<status status="FAIL" start="2026-12-09T13:09:27.449388" elapsed="2754.566517">Execution terminated by signal</status>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016024" elapsed="0.000021"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<break>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016147" elapsed="0.000019"/>
+</break>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016109" elapsed="0.000078"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016093" elapsed="0.000111"/>
+</if>
+<var name="${vendor}">11567</var>
+<var name="${pairs}">[(PoLine(pr_number='2001240355', pr_item='1', gross_price=None, discount_pct=0.0, negotiated_rate=None, row_no=5, extra={}), PrRow(pr_number='2001240355', pr_item='1', desired_vendor='11567', fixed_ve...</var>
+<status status="FAIL" start="2026-12-09T13:09:27.449106" elapsed="2754.567130">Execution terminated by signal</status>
+</iter>
+<var>${vendor}</var>
+<var>${pairs}</var>
+<value>&amp;{groups}</value>
+<status status="FAIL" start="2026-12-09T13:09:27.448849" elapsed="2754.567444">Execution terminated by signal</status>
+</for>
+<arg>${pr}</arg>
+<doc>Open the PR from the ME5A list, read its items + vendor, then create the PO in ME21N
+(one PO per vendor of this PR - normally exactly one). Then the next PR.</doc>
+<status status="FAIL" start="2026-12-09T13:09:22.356848" elapsed="2759.659517">Execution terminated by signal</status>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016452" elapsed="0.000017"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<kw name="Fatal Error" owner="BuiltIn">
+<arg>Run stopped at the first error (PO_STOP_ON_ERROR) or after several failures in a row. See the log / report.</arg>
+<doc>Stops the whole execution.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016620" elapsed="0.000016"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016549" elapsed="0.000128"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016536" elapsed="0.000161"/>
+</if>
+<var name="${pr}">2001240355|11567</var>
+<status status="FAIL" start="2026-12-09T13:09:22.356626" elapsed="2759.660102">Execution terminated by signal</status>
+</iter>
+<var>${pr}</var>
+<value>@{prs}</value>
+<status status="FAIL" start="2026-12-09T13:07:20.609865" elapsed="2881.406907">Execution terminated by signal</status>
+</for>
+<status status="FAIL" start="2026-12-09T13:07:20.609411" elapsed="2881.407406">Execution terminated by signal</status>
+</branch>
+<branch type="ELSE">
+<kw name="Match Input With PR List" owner="RepeatPOLibrary">
+<var>${groups}</var>
+<doc>TO-BE decision 'Source of Supply available?'. Lines without one are logged as EXCEPTION and skipped.
+Returns {vendor: [(PoLine, PrRow), ...]} - one PO per vendor.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016927" elapsed="0.000023"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Process One PO">
+<arg>${vendor}</arg>
+<arg>${pairs}</arg>
+<doc>TO-BE loop "More PRs / line items?" - one PO per vendor.
+A SAP / technical failure BEFORE saving is tried once more straight away;
+a data / validation problem and anything after Save is never retried.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017413" elapsed="0.000023"/>
+</kw>
+<kw name="Too Many Failures" owner="RepeatPOLibrary">
+<var>${stop}</var>
+<doc>True after PO_MAX_CONSECUTIVE_FAILURES SAP/technical failures in a row - the same error would hit every PO.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017525" elapsed="0.000019"/>
+</kw>
+<if>
+<branch type="IF" condition="${stop}">
+<kw name="Fatal Error" owner="BuiltIn">
+<arg>Several POs failed in a row with SAP errors - run stopped. See the report / log for the error.</arg>
+<doc>Stops the whole execution.</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017668" elapsed="0.000016"/>
+</kw>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017599" elapsed="0.000111"/>
+</branch>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017585" elapsed="0.000146"/>
+</if>
+<var name="${vendor}"/>
+<var name="${pairs}"/>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017130" elapsed="0.000621"/>
+</iter>
+<var>${vendor}</var>
+<var>${pairs}</var>
+<value>&amp;{groups}</value>
+<status status="NOT RUN" start="2026-12-09T13:55:22.017007" elapsed="0.000769"/>
+</for>
+<status status="NOT RUN" start="2026-12-09T13:55:22.016840" elapsed="0.000965"/>
+</branch>
+<status status="FAIL" start="2026-12-09T13:07:20.609365" elapsed="2881.408459">Execution terminated by signal</status>
+</if>
+<kw name="Run ME9F For Created POs" owner="RepeatPOLibrary">
+<doc>Output of every PO created in this run. A failure here NEVER changes the PO status (it exists).</doc>
+<status status="NOT RUN" start="2026-12-09T13:55:22.019273" elapsed="0.000035"/>
+</kw>
+<doc>Main entry point - the whole TO-BE flow.</doc>
+<status status="FAIL" start="2026-12-09T13:07:05.526350" elapsed="2896.493294">Execution terminated by signal</status>
+</test>
+<kw name="Stop Robot" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Reset SAP Screen" owner="RepeatPOLibrary">
+<status status="PASS" start="2026-12-09T13:55:22.023389" elapsed="0.000176"/>
+</kw>
+<arg>Reset SAP Screen</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-09T13:55:22.022759" elapsed="0.000877"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Write Report And Notify Buyer" owner="RepeatPOLibrary">
+<msg time="2026-12-09T13:55:22.096706" level="INFO">Repeat PO run (CHECK mode): 4 PR line(s)
+  CHECKED: 3
+  FAILED: 1
+
+Needs the Buyer's attention:
+  PR 2001240355/1 [FAILED] Keyword timeout 2 minutes exceeded.</msg>
+<msg time="2026-12-09T13:55:22.097592" level="INFO">Report: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (15)\repeat_po_robot\output\repeat_po_report_20261209_135522.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: O P MEDADE (group 56): 1 line(s), 1 need attention; B S PATIL (group 64): 2 line(s), 0 need attention; V R SHETPHALKAR (group 66): 1 line(s), 0 need attention</msg>
+<doc>Step 15: Excel report of every PR line + mail to the Buyer when SMTP is configured.</doc>
+<status status="PASS" start="2026-12-09T13:55:22.024247" elapsed="0.078364"/>
+</kw>
+<arg>Write Report And Notify Buyer</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-09T13:55:22.023796" elapsed="0.078914"/>
+</kw>
+<kw name="Close Connections" owner="RepeatPOLibrary">
+<status status="PASS" start="2026-12-09T13:55:22.102858" elapsed="0.000144"/>
+</kw>
+<status status="PASS" start="2026-12-09T13:55:22.022442" elapsed="0.080613"/>
+</kw>
+<doc>KTFL - Repeat PO robot  (PR -&gt; PO creation)      TO-BE flowchart "Repeat PO TO-BE"
+
+1. Read the Buyer's input file (PR, item, gross price, discount, negotiated rate)
+2. SAP: ME5A - open, released PRs of the purchasing groups, material Z*
+3. Per input line: Source of Supply (vendor) available?  NO -&gt; exception, Buyer notified, PR skipped
+4. Per vendor: ME21N - Subcontract PO - Local, PR + item, price / discount, delivery dates,
+   Check (validation error -&gt; Buyer notified), Save -&gt; PO number
+5. ME9F output for the new POs
+6. Report to the Buyer (Excel + optional e-mail)
+
+PO_MODE = CHECK (default: everything is filled and validated, nothing saved) | CREATE (saves POs)
+Run:  run_repeat_po.bat      or      robot --outputdir output tasks\repeat_po.robot
+
+Variables (optional, via CLI):
+  -v INPUT_FILE:C:\path\to\buyer_input.xlsx    overrides PO_INPUT_FILE from .env</doc>
+<status status="FAIL" start="2026-12-09T13:07:04.757774" elapsed="2897.345314"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tasks</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Repeat Po" id="s1" pass="0" fail="1" skip="0">Repeat Po</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-12-09T13:55:21.756135" level="WARN">FAILED - Keyword timeout 2 minutes exceeded.</msg>
+<msg time="2026-12-09T13:55:21.758910" level="WARN">SAP RECOVERY started (after error: Keyword timeout 2 minutes exceeded.)</msg>
+</errors>
+</robot>
