@@ -1,0 +1,18 @@
+
+===== Run started 16.12.2026 11:15:58 =====
+11:15:58 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
+11:15:59 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+11:15:59 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+11:15:59 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+11:16:07 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
+11:16:07 Repeat PO run (CREATE mode): 0 PR line(s)
+11:16:07 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_111607.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+
+===== Run started 16.12.2026 11:23:00 =====
+11:23:00 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
+11:23:01 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+11:23:01 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+11:23:01 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+11:23:08 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
+11:23:08 Repeat PO run (CREATE mode): 0 PR line(s)
+11:23:08 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_112308.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
