@@ -1,36 +1,32 @@
 
-===== Run started 16.12.2026 11:15:58 =====
-11:15:58 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
-11:15:59 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
-11:15:59 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
-11:15:59 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-11:16:07 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
-11:16:07 Repeat PO run (CREATE mode): 0 PR line(s)
-11:16:07 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_111607.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (2)\repeat_po_robot>py -m robot --output NONE --log NONE --report NONE tasks\repeat_po.robot
+==============================================================================
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
+==============================================================================
+Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261217.txt
+Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+[ WARN ] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+.SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+.  > Command field: /nME5A
+  > Press Enter
+  > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+  > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+  > Purchasing groups 9-37 from the clipboard
+  > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
+  [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+  [ME5A] the list holds 265 row(s) (block of 16)
+ME5A: 260 line(s), 135 without vendor code (ignored) -> 83 PR / vendor line(s) to process
+Create Repeat Purchase Orders :: Main entry point - the whole TO-B... | FAIL |
+83 PRs in the list, PO_BATCH_LIMIT is 0
+------------------------------------------------------------------------------
+  > Command field: /n
+  > Press Enter
+Repeat PO run (CREATE mode): 0 PR line(s)
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261217_120134.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
+1 task, 0 passed, 1 failed
+==============================================================================
+Output:  NONE
 
-===== Run started 16.12.2026 11:23:00 =====
-11:23:00 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
-11:23:01 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
-11:23:01 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
-11:23:01 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-11:23:08 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
-11:23:08 Repeat PO run (CREATE mode): 0 PR line(s)
-11:23:08 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_112308.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
-
-===== Run started 16.12.2026 11:51:42 =====
-11:51:42 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
-11:51:42 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
-11:51:42 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
-11:51:42 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-11:51:50 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
-11:51:50 Repeat PO run (CREATE mode): 0 PR line(s)
-11:51:50 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_115150.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
-
-===== Run started 16.12.2026 18:00:04 =====
-18:00:04 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
-18:00:06 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
-18:00:06 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
-18:00:06 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
-18:00:14 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
-18:00:14 Repeat PO run (CREATE mode): 0 PR line(s)
-18:00:14 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_180014.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (2)\repeat_po_robot>

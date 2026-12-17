@@ -1,0 +1,42 @@
+
+===== Run started 17.12.2026 12:00:30 =====
+12:00:30 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261217.txt
+12:00:31 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+12:00:31 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+12:00:31 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+12:00:34 SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+12:00:34   > Command field: /nME5A
+12:00:35   > Press Enter
+12:00:36   > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+12:00:38   > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+12:00:39   > Purchasing groups 9-37 from the clipboard
+12:00:41   > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
+12:00:43   [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+12:00:44   [ME5A] the list holds 265 row(s) (block of 16)
+12:00:47 ME5A: 260 line(s), 135 without vendor code (ignored) -> 83 PR / vendor line(s) to process
+12:00:47 Create Repeat Purchase Orders | FAIL | 83 PRs in the list, PO_BATCH_LIMIT is 0
+12:00:47   > Command field: /n
+12:00:48   > Press Enter
+12:00:49 Repeat PO run (CREATE mode): 0 PR line(s)
+12:00:49 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261217_120049.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+
+===== Run started 17.12.2026 12:01:16 =====
+12:01:16 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261217.txt
+12:01:17 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+12:01:17 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+12:01:17 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+12:01:20 SAP session ready (SESSION_MANAGER/SAPLSMTR_NAVIGATION/100)
+12:01:20   > Command field: /nME5A
+12:01:21   > Press Enter
+12:01:22   > Type wnd[0]/usr/ctxtBA_MATNR-LOW = Z*
+12:01:23   > Press wnd[0]/usr/btn%_BA_EKGRP_%_APP_%-VALU_PUSH
+12:01:25   > Purchasing groups 9-37 from the clipboard
+12:01:26   > Purchasing groups (37): 06, 07, 11, 19, 25, 26, 27, 31, 33, 35, 36, 41, 43, 44, 45, 55, 56, 58, 59, 64, 66, 67, 68, 69, 74, 75, 82, 84, 100, 102, 103, 104, 200, 500, S04, S05, S06
+12:01:28   [ME5A] columns: BANFN=Purchase Requisition, ERDAT=Changed on, FRGKZ=Release indicator, MATNR=Material, TXZ01=Short Text, MENGE=Quantity Requested, MEINS=Unit of Measure, GSWRT=Total Value, AFNAM=Requisitioner, LGORT=Storage Location, EKGRP=Purchasing Group, EBELN=Purchase Order, EMLIF=Vendor, LIFNR=Desired Vendor, LNAME1=Name of Desired Vendor
+12:01:29   [ME5A] the list holds 265 row(s) (block of 16)
+12:01:32 ME5A: 260 line(s), 135 without vendor code (ignored) -> 83 PR / vendor line(s) to process
+12:01:32 Create Repeat Purchase Orders | FAIL | 83 PRs in the list, PO_BATCH_LIMIT is 0
+12:01:32   > Command field: /n
+12:01:33   > Press Enter
+12:01:34 Repeat PO run (CREATE mode): 0 PR line(s)
+12:01:34 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261217_120134.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
