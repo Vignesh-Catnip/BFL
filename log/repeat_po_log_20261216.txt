@@ -16,3 +16,21 @@
 11:23:08 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
 11:23:08 Repeat PO run (CREATE mode): 0 PR line(s)
 11:23:08 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_112308.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+
+===== Run started 16.12.2026 11:51:42 =====
+11:51:42 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
+11:51:42 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+11:51:42 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+11:51:42 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+11:51:50 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
+11:51:50 Repeat PO run (CREATE mode): 0 PR line(s)
+11:51:50 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_115150.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+
+===== Run started 16.12.2026 18:00:04 =====
+18:00:04 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
+18:00:06 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+18:00:06 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+18:00:06 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+18:00:14 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
+18:00:14 Repeat PO run (CREATE mode): 0 PR line(s)
+18:00:14 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_180014.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
