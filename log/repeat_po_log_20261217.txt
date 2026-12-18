@@ -288,3 +288,12 @@
 12:14:37 Create Repeat Purchase Orders | FAIL | Execution terminated by signal
 12:14:37   > Command field: /n
 12:14:37   > Command field: /n
+
+===== Run started 17.12.2026 18:00:04 =====
+18:00:04 Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261217.txt
+18:00:06 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
+18:00:06 [WARN] PO_MODE=CREATE - purchase orders WILL be saved in SAP
+18:00:06 No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
+18:00:11 Create Repeat Purchase Orders | FAIL | SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
+18:00:11 Repeat PO run (CREATE mode): 0 PR line(s)
+18:00:11 Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261217_180011.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines

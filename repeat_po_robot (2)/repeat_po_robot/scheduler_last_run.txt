@@ -1,10 +1,10 @@
-Started Wed 12/16/2026 18:00:02.22 
+Started Thu 12/17/2026 18:00:02.29 
 Folder: C:\Users\ckts00126\Desktop\Repeat_PO\repeat_po_robot (2)\repeat_po_robot 
 Python launcher: python 
 ==============================================================================
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-BE flowcha...
 ==============================================================================
-Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261216.txt
+Run log file: C:\Users\ckts00126\Desktop\Repeat_PO\log\repeat_po_log_20261217.txt
 Repeat PO | mode CREATE | doc type 'Subcontract PO-Local' | purch org BFLH | groups 37 (BUYER_FILE) | material Z* | input -
 [ WARN ] PO_MODE=CREATE - purchase orders WILL be saved in SAP
 Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input file - all PR lines of 37 purchasing group(s) from ME5A (price = PO_DEFAULT_GROSS_PRICE, no discount)
@@ -12,9 +12,9 @@ Create Repeat Purchase Orders :: Main entry point - the whole TO-B... No input f
 SAP closed the connection during logon - wrong password / locked user / wrong client? Log in by hand once with exactly the SAP_USER / SAP_PASSWORD / SAP_CLIENT from .env (a locked user must be unlocked in SU01) | SAP connections at that moment: no SAP connection open
 ------------------------------------------------------------------------------
 Repeat PO run (CREATE mode): 0 PR line(s)
-Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261216_180014.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
+Report: C:\Users\ckts00126\Desktop\Repeat_PO\output\repeat_po_report_20261217_180011.xlsx | no e-mail sent (mail is off: PO_SEND_MAIL=false). Buyers: no lines
 Repeat Po :: KTFL - Repeat PO robot  (PR -> PO creation)      TO-B... | FAIL |
 1 task, 0 passed, 1 failed
 ==============================================================================
 Output:  NONE
-Finished Wed 12/16/2026 18:00:14.50 exit code 1 
+Finished Thu 12/17/2026 18:00:12.05 exit code 1 
